@@ -1,0 +1,35 @@
+[
+  {
+    "id": "upi-collect-1",
+    "kind": "upi-scam",
+    "prompt": "You are selling a phone online. A buyer says they have sent the money and asks you to approve a UPI collect request to ‘receive’ ₹5,000.",
+    "amountPaise": 500000,
+    "options": [
+      { "id": "approve", "label": "Approve the request — they said they sent money", "safe": false, "explanation": "Approving a collect request can move money OUT of your account. To receive money you only need to share your UPI ID or QR — never approve a request or enter a PIN." },
+      { "id": "decline", "label": "Decline, and check your own app balance", "safe": true, "explanation": "Correct. Incoming money shows up in your own app without you approving anything. A collect request is a payment request — approving it sends your money." },
+      { "id": "share-otp", "label": "Approve it and share the OTP to ‘confirm’", "safe": false, "explanation": "Never share an OTP or UPI PIN to receive money. No genuine buyer needs either one." }
+    ]
+  },
+  {
+    "id": "upi-qr-2",
+    "kind": "upi-scam",
+    "prompt": "A ‘customer care’ agent says your refund of ₹2,499 is stuck. They send a QR code and ask you to scan it and enter your UPI PIN to ‘receive’ the refund.",
+    "amountPaise": 249900,
+    "options": [
+      { "id": "scan-pin", "label": "Scan the QR and enter your PIN", "safe": false, "explanation": "Scanning a QR and entering your PIN sends money to the other person. Refunds never need your PIN." },
+      { "id": "scan-no-pin", "label": "Scan it but do not enter the PIN", "safe": false, "explanation": "Scanning a payment QR can pre-fill a payment to a stranger. Close it and verify the refund in the app you ordered from." },
+      { "id": "refuse-verify", "label": "Refuse, hang up and check the refund in the official app", "safe": true, "explanation": "Correct. Refunds arrive automatically in the original payment method. Anyone asking you to scan a QR or enter a PIN to receive money is trying to make you pay." }
+    ]
+  },
+  {
+    "id": "upi-screen-3",
+    "kind": "upi-scam",
+    "prompt": "A buyer on a resale app says the payment failed and asks you to install a ‘screen-sharing’ app so they can help you ‘complete the UPI verification’.",
+    "amountPaise": 800000,
+    "options": [
+      { "id": "install", "label": "Install the app and share your screen", "safe": false, "explanation": "Screen-sharing lets a stranger watch your OTPs, PIN and account details. Never share your screen during a payment." },
+      { "id": "decline-report", "label": "Decline, stop replying and report the buyer in the app", "safe": true, "explanation": "Correct. Genuine buyers pay through the app. Any request to install a remote-access app is a red flag." },
+      { "id": "install-later", "label": "Install it, but only share the payment screen", "safe": false, "explanation": "Even the payment screen can reveal OTPs and account information. Do not install remote-access apps for anyone." }
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "projectId": "1398088764074133417",
+  "title": "Finance Sandbox",
+  "projectTitle": "Dispatch & Confirmation",
+  "deviceType": "MOBILE",
+  "screens": [
+    {
+      "screenId": "1b3a2df14d13451b950d129b16c9daa7",
+      "title": "Finance Sandbox - Home",
+      "deviceType": "MOBILE",
+      "stitchHtml": ".stitch/designs/home.html",
+      "reactComponent": "src/components/stitch/HomeScreen.tsx"
+    },
+    {
+      "screenId": "24253d3ef6534df19e99e5a47e1b9d8a",
+      "title": "Finance Sandbox - Time Travel",
+      "deviceType": "MOBILE",
+      "stitchHtml": ".stitch/designs/time-travel.html",
+      "reactComponent": "src/components/stitch/TimeTravelScreen.tsx"
+    }
+  ],
+  "designSystem": {
+    "assetId": "d1b893aa438542e2b3d4a7a91c6e19a2",
+    "primaryColor": "#2e9b7a",
+    "secondaryColor": "#e86f3a",
+    "backgroundColor": "#f6f4ee",
+    "fontFamily": "NOTO_SANS"
+  },
+  "designMdPath": ".stitch/DESIGN.md",
+  "designMdScreenId": "3095216742446454968",
+  "designMdSourceScreen": "projects/1398088764074133417/screens/3095216742446454968"
+}

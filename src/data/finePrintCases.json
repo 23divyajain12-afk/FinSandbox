@@ -1,0 +1,56 @@
+[
+  {
+    "id": "fee-trap-1",
+    "kind": "fine-print",
+    "title": "Instant personal loan offer",
+    "lines": [
+      "0% interest for the first 30 days*",
+      "Processing fee: 3% of loan amount, deducted upfront",
+      "Late fee: ₹750 + GST per missed EMI",
+      "*After 30 days, 36% p.a. applies on the remaining balance"
+    ],
+    "question": "What is the real risk here?",
+    "options": [
+      { "id": "no-risk", "label": "No risk — it says 0% interest", "correct": false, "explanation": "The headline rate is only for 30 days. The processing fee and 36% p.a. after that make this expensive." },
+      { "id": "apr-fee", "label": "The fees and the 36% p.a. after 30 days can make it very expensive", "correct": true, "explanation": "Correct. Look past the headline: a 3% upfront fee plus 36% p.a. on the remaining balance is the real cost." },
+      { "id": "gst-only", "label": "Only GST on the late fee matters", "correct": false, "explanation": "GST is a small part. The main traps are the processing fee and the post-offer interest rate." }
+    ],
+    "trap": "Headline rate vs total cost"
+  },
+  {
+    "id": "card-trap-2",
+    "kind": "fine-print",
+    "title": "Credit card ‘low monthly EMI’ offer",
+    "lines": [
+      "Convert your ₹40,000 bill to 6 EMIs of just ₹7,200/month",
+      "One-time processing fee: ₹999",
+      "Interest: 18% p.a. reducing balance",
+      "Note: new purchases will also be billed as EMIs by default"
+    ],
+    "question": "What should you check before tapping ‘Convert’?",
+    "options": [
+      { "id": "monthly-only", "label": "Only whether ₹7,200 fits this month’s budget", "correct": false, "explanation": "₹7,200 × 6 = ₹43,200. You pay ₹3,200 more than the bill, and future purchases may be converted by default." },
+      { "id": "total-cost", "label": "Total cost (₹43,200 + ₹999) and whether new purchases auto-convert", "correct": true, "explanation": "Correct. Add up all EMIs and fees, and check the default EMI conversion clause for new purchases." },
+      { "id": "ignore", "label": "Nothing — EMI offers are always cheaper", "correct": false, "explanation": "EMI conversions often cost more than paying the bill in full. Always compare the total." }
+    ],
+    "trap": "Small EMI, bigger total"
+  },
+  {
+    "id": "insurance-trap-3",
+    "kind": "fine-print",
+    "title": "‘Free’ accident cover with your new phone",
+    "lines": [
+      "Free accidental damage cover for 12 months",
+      "Cover applies only to the screen and only once",
+      "Claim requires a police FIR and a ₹1,500 deductible",
+      "Auto-renews at ₹199/month unless cancelled 7 days before renewal"
+    ],
+    "question": "What is the catch?",
+    "options": [
+      { "id": "really-free", "label": "Nothing — it is free for 12 months", "correct": false, "explanation": "It auto-renews at ₹199/month. The claim also needs an FIR and a ₹1,500 deductible." },
+      { "id": "renewal-deductible", "label": "It auto-renews unless cancelled, and claims have an FIR + ₹1,500 deductible", "correct": true, "explanation": "Correct. Free trials often auto-renew. Check the cancellation window, deductible and claim conditions." },
+      { "id": "screen-only", "label": "Only that it covers the screen once", "correct": false, "explanation": "That is one limit, but the auto-renewal and deductible are the bigger traps." }
+    ],
+    "trap": "Free trial that auto-renews"
+  }
+]

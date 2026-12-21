@@ -1,0 +1,60 @@
+{
+  "version": "2026-01-01",
+  "disclaimer": "Informational only. Verify eligibility, rates, and deadlines on the official source before acting.",
+  "items": [
+    {
+      "id": "ppf",
+      "kind": "scheme",
+      "name": "Public Provident Fund (PPF)",
+      "summary": "A long-term, government-backed savings option with tax treatment under current rules.",
+      "benefitPoints": ["Long-term savings discipline", "Government-backed fixed-income style instrument", "Tax treatment subject to rules"],
+      "eligibilityPoints": ["Resident individuals", "Subject to contribution limits and lock-in rules"],
+      "source": { "title": "National Savings Institute", "url": "https://www.nsiindia.gov.in/" }
+    },
+    {
+      "id": "ssy",
+      "kind": "scheme",
+      "name": "Sukanya Samriddhi Yojana (SSY)",
+      "summary": "Savings scheme for a girl child, with government-notified rates and tax treatment rules.",
+      "benefitPoints": ["Goal-based savings for girl child", "Government-notified interest rate", "Tax treatment subject to rules"],
+      "eligibilityPoints": ["Guardian of eligible girl child", "Account and deposit limits apply"],
+      "source": { "title": "National Savings Institute", "url": "https://www.nsiindia.gov.in/" }
+    },
+    {
+      "id": "nps",
+      "kind": "scheme",
+      "name": "National Pension System (NPS)",
+      "summary": "Market-linked retirement savings with regulated withdrawals and tax provisions.",
+      "benefitPoints": ["Retirement-focused investing", "Mix of asset classes", "Tax provisions subject to regime/rules"],
+      "eligibilityPoints": ["Eligible individuals as per PFRDA rules", "KYC/registration required"],
+      "source": { "title": "PFRDA / NPS", "url": "https://www.pfrda.org.in/" }
+    },
+    {
+      "id": "pmjjby",
+      "kind": "scheme",
+      "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+      "summary": "Low-cost life insurance cover through participating banks/post offices.",
+      "benefitPoints": ["Simple life cover", "Low annual premium", "Bank-linked enrollment"],
+      "eligibilityPoints": ["Age and bank-account eligibility apply", "Consent/auto-debit required"],
+      "source": { "title": "Jan Suraksha", "url": "https://www.jansuraksha.gov.in/" }
+    },
+    {
+      "id": "pmsby",
+      "kind": "scheme",
+      "name": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+      "summary": "Low-cost personal accident insurance cover through participating banks/post offices.",
+      "benefitPoints": ["Accident cover", "Low annual premium", "Bank-linked enrollment"],
+      "eligibilityPoints": ["Age and bank-account eligibility apply", "Consent/auto-debit required"],
+      "source": { "title": "Jan Suraksha", "url": "https://www.jansuraksha.gov.in/" }
+    },
+    {
+      "id": "tax-regime",
+      "kind": "tax",
+      "name": "Income Tax Regime Choice (Old vs New)",
+      "summary": "Compare deductions/exemptions vs lower slab rates based on your situation; rules change by year.",
+      "benefitPoints": ["Choose regime based on actual deductions", "Re-evaluate when salary/goals change"],
+      "eligibilityPoints": ["Individual taxpayers as per Income Tax rules for the relevant year"],
+      "source": { "title": "Income Tax Department", "url": "https://www.incometax.gov.in/" }
+    }
+  ]
+}

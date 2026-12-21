@@ -1,0 +1,17 @@
+﻿# local secrets
+.env
+.env.*
+!.env.example
+
+# deps/build
+node_modules/
+dist/
+dist-server/
+
+# logs
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/

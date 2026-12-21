@@ -1,0 +1,24 @@
+{
+  "allow": [
+    "india.gov.in",
+    "www.india.gov.in",
+    "incometax.gov.in",
+    "www.incometax.gov.in",
+    "uidai.gov.in",
+    "www.uidai.gov.in",
+    "npci.org.in",
+    "www.npci.org.in",
+    "rbi.org.in",
+    "www.rbi.org.in",
+    "pfrda.org.in",
+    "www.pfrda.org.in",
+    "npscra.nsdl.co.in",
+    "www.npscra.nsdl.co.in",
+    "www.mygov.in",
+    "pmjdy.gov.in",
+    "jansuraksha.gov.in",
+    "www.jansuraksha.gov.in",
+    "nsiindia.gov.in",
+    "www.nsiindia.gov.in"
+  ]
+}

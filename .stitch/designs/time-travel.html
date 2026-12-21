@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Time Travel — Finance Sandbox</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#73d9b5",
+            "on-secondary-fixed-variant": "#00513d",
+            "surface-container-low": "#f5f3f1",
+            "surface-variant": "#e4e2e0",
+            "secondary-fixed": "#8ff6d0",
+            "on-tertiary-fixed-variant": "#5b4041",
+            "error-container": "#ffdad6",
+            "surface": "#ffffff",
+            "on-primary-fixed-variant": "#374b42",
+            "surface-container": "#f6f4ee",
+            "primary": "#000905",
+            "outline-variant": "#c2c8c3",
+            "primary-fixed": "#d1e8db",
+            "surface-container-high": "#e9e8e6",
+            "on-surface-variant": "#424844",
+            "surface-tint": "#4f6359",
+            "on-secondary-fixed": "#002117",
+            "surface-dim": "#dbdad8",
+            "primary-container": "#10231b",
+            "surface-container-highest": "#e4e2e0",
+            "on-tertiary-container": "#a07f7f",
+            "on-background": "#1b1c1b",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#b6ccbf",
+            "tertiary-fixed": "#ffdada",
+            "on-error-container": "#93000a",
+            "secondary": "#006c51",
+            "on-surface": "#1b1c1b",
+            "tertiary-container": "#2f191a",
+            "tertiary-fixed-dim": "#e4bdbe",
+            "tertiary": "#e86f3a",
+            "inverse-on-surface": "#f2f0ee",
+            "on-primary-fixed": "#0c1f17",
+            "outline": "#10231b",
+            "on-secondary-container": "#007257",
+            "background": "#f6f4ee",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#8ff6d0",
+            "on-primary-container": "#778c81",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-bright": "#fbf9f7",
+            "on-primary": "#ffffff",
+            "error": "#e86f3a",
+            "inverse-primary": "#b6ccbf",
+            "on-tertiary-fixed": "#2b1617",
+            "inverse-surface": "#30312f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "24px",
+            "space-md": "16px",
+            "space-xs": "4px",
+            "space-xl": "32px",
+            "space-sm": "8px",
+            "margin": "32px",
+            "gutter": "16px"
+          },
+          "fontFamily": {
+            "stat-lg": ["Noto Sans"],
+            "label-caps": ["Noto Sans"],
+            "headline-md": ["Noto Sans"],
+            "body-bold": ["Noto Sans"],
+            "body-base": ["Noto Sans"],
+            "display-lg": ["Noto Sans"]
+          },
+          "fontSize": {
+            "stat-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-bold": ["16px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "600" }],
+            "body-base": ["16px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400" }],
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Noto Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Custom range slider styling matching Finance Sandbox ink & mint */
+    input[type="range"].sandbox-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #e4e2e0;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].sandbox-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #10231b;
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(16, 35, 27, 0.3);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].sandbox-slider::-webkit-slider-thumb:active {
+      transform: scale(1.12);
+      background: #006c51;
+    }
+    input[type="range"].sandbox-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #10231b;
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(16, 35, 27, 0.3);
+      cursor: pointer;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background text-on-background min-h-screen pb-24 md:pb-12">
+<!-- 1. Sticky Header on Sand Canvas -->
+<header class="sticky top-0 z-50 bg-background/95 backdrop-blur-sm">
+<div class="max-w-5xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button aria-label="Go back" class="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-primary-container hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">Time Travel</h1>
+</div>
+</div>
+<!-- Compact WealthScore Ring (68/100) -->
+<div class="flex items-center gap-2.5 bg-surface px-3 py-1.5 rounded-full">
+<div class="relative w-9 h-9 flex items-center justify-center">
+<svg class="w-9 h-9 -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="15" stroke="#e4e2e0" stroke-width="3.5"></circle>
+<circle cx="18" cy="18" fill="none" r="15" stroke="#006c51" stroke-dasharray="94.2" stroke-dashoffset="30.14" stroke-linecap="round" stroke-width="3.5"></circle>
+</svg>
+<span class="absolute font-label-caps text-label-caps text-primary-container tracking-normal">68</span>
+</div>
+<div class="hidden sm:block pr-1">
+<p class="font-label-caps text-label-caps text-on-surface-variant">WealthScore</p>
+</div>
+</div>
+</div>
+<!-- Horizontal Pill-Shaped Mode Navigation Bar -->
+<nav aria-label="Sandbox modes" class="max-w-5xl mx-auto px-4 pb-3 pt-1">
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+<a class="shrink-0 px-4 py-2 rounded-full bg-surface text-on-surface font-body-bold text-body-bold hover:bg-surface-container-high active:scale-95 transition-all duration-200" href="#home">Home</a>
+<a aria-current="page" class="shrink-0 px-4 py-2 rounded-full bg-primary-container text-on-primary font-body-bold text-body-bold active:scale-95 transition-all duration-200" href="#time-travel">Time Travel</a>
+<a class="shrink-0 px-4 py-2 rounded-full bg-surface text-on-surface font-body-bold text-body-bold hover:bg-surface-container-high active:scale-95 transition-all duration-200" href="#micro-sims">Micro-Sims</a>
+<a class="shrink-0 px-4 py-2 rounded-full bg-surface text-on-surface font-body-bold text-body-bold hover:bg-surface-container-high active:scale-95 transition-all duration-200" href="#mentor">Mentor</a>
+<a class="shrink-0 px-4 py-2 rounded-full bg-surface text-on-surface font-body-bold text-body-bold hover:bg-surface-container-high active:scale-95 transition-all duration-200" href="#schemes">Schemes</a>
+</div>
+</nav>
+</header>
+<!-- Main Content Grid -->
+<main class="max-w-5xl mx-auto px-4 pt-2 space-y-4">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+<!-- 2. Input Sliders Card (Left 5 cols on desktop) -->
+<section class="lg:col-span-5 bg-surface rounded-xl p-5 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">PARAMETERS</p>
+<h2 class="font-headline-md text-headline-md text-primary">Your Numbers</h2>
+</div>
+<!-- Monthly Surplus Readout -->
+<div class="bg-secondary-container/40 px-3 py-1.5 rounded-lg text-right">
+<p class="font-label-caps text-label-caps text-on-secondary-fixed-variant">SURPLUS</p>
+<p class="font-body-bold text-body-bold text-secondary" id="surplus-pill">₹23,000/mo</p>
+</div>
+</div>
+<div class="space-y-4 pt-1">
+<!-- Slider 1: Monthly Income -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-body-bold text-body-bold text-on-surface" for="slider-income">Monthly Income</label>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low font-body-bold text-body-bold text-primary-container" id="val-income">₹65,000</span>
+</div>
+<input class="sandbox-slider" id="slider-income" max="300000" min="15000" step="5000" type="range" value="65000"/>
+</div>
+<!-- Slider 2: Monthly Expenses -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-body-bold text-body-bold text-on-surface" for="slider-expenses">Monthly Expenses</label>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low font-body-bold text-body-bold text-primary-container" id="val-expenses">₹42,000</span>
+</div>
+<input class="sandbox-slider" id="slider-expenses" max="250000" min="5000" step="2000" type="range" value="42000"/>
+</div>
+<!-- Slider 3: Current Savings -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-body-bold text-body-bold text-on-surface" for="slider-savings">Current Savings</label>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low font-body-bold text-body-bold text-primary-container" id="val-savings">₹1,20,000</span>
+</div>
+<input class="sandbox-slider" id="slider-savings" max="2500000" min="0" step="10000" type="range" value="120000"/>
+</div>
+<!-- Slider 4: Monthly SIP -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-body-bold text-body-bold text-on-surface" for="slider-sip">Monthly SIP</label>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed font-body-bold text-body-bold text-on-primary-fixed" id="val-sip">₹15,000</span>
+</div>
+<input class="sandbox-slider" id="slider-sip" max="150000" min="500" step="500" type="range" value="15000"/>
+</div>
+<!-- Slider 5: Expected Return % -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-body-bold text-body-bold text-on-surface" for="slider-return">Expected Return %</label>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low font-body-bold text-body-bold text-secondary" id="val-return">12%</span>
+</div>
+<input class="sandbox-slider" id="slider-return" max="22" min="4" step="0.5" type="range" value="12"/>
+</div>
+<!-- Slider 6: Inflation % -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-body-bold text-body-bold text-on-surface" for="slider-inflation">Inflation %</label>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low font-body-bold text-body-bold text-on-surface-variant" id="val-inflation">6%</span>
+</div>
+<input class="sandbox-slider" id="slider-inflation" max="12" min="2" step="0.5" type="range" value="6"/>
+</div>
+<!-- Slider 7: Horizon Years -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-body-bold text-body-bold text-on-surface" for="slider-years">Horizon Years</label>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low font-body-bold text-body-bold text-primary-container" id="val-years">15 yrs</span>
+</div>
+<input class="sandbox-slider" id="slider-years" max="35" min="1" step="1" type="range" value="15"/>
+</div>
+</div>
+</section>
+<!-- Right Column: Projection Chart + Snapshot Controls (7 cols on desktop) -->
+<div class="lg:col-span-7 space-y-4">
+<!-- 3. Projection Chart Card -->
+<section class="bg-surface rounded-xl p-5 space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">WEALTH TRAJECTORY</p>
+<h2 class="font-headline-md text-headline-md text-primary">Future Projection</h2>
+</div>
+<!-- Legend -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-secondary inline-block"></span>
+<span class="font-body-base text-body-base text-on-surface-variant">Nominal</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-primary-container inline-block"></span>
+<span class="font-body-base text-body-base text-on-surface-variant">Real (Inflation-Adj.)</span>
+</div>
+</div>
+</div>
+<!-- SVG Line/Area Chart -->
+<div class="w-full bg-surface-container-low rounded-lg p-3">
+<svg aria-label="Nominal vs Real Value Projection Chart" class="w-full h-48 overflow-visible" id="projection-chart" viewbox="0 0 600 220">
+<defs>
+<lineargradient id="nominalGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#006c51" stop-opacity="0.22"></stop>
+<stop offset="100%" stop-color="#006c51" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Gridlines -->
+<line stroke="#e4e2e0" stroke-dasharray="4 4" stroke-width="1" x1="40" x2="585" y1="20" y2="20"></line>
+<line stroke="#e4e2e0" stroke-dasharray="4 4" stroke-width="1" x1="40" x2="585" y1="75" y2="75"></line>
+<line stroke="#e4e2e0" stroke-dasharray="4 4" stroke-width="1" x1="40" x2="585" y1="130" y2="130"></line>
+<line stroke="#c2c8c3" stroke-width="1" x1="40" x2="585" y1="185" y2="185"></line>
+<!-- Y-Axis Labels -->
+<text fill="#424844" font-size="10" font-weight="600" id="y-max" text-anchor="end" x="34" y="24">₹1.0Cr</text>
+<text fill="#424844" font-size="10" font-weight="600" id="y-mid" text-anchor="end" x="34" y="79">₹50L</text>
+<text fill="#424844" font-size="10" font-weight="600" id="y-zero" text-anchor="end" x="34" y="188">₹0</text>
+<!-- X-Axis Labels -->
+<text fill="#424844" font-size="10" font-weight="600" text-anchor="start" x="40" y="205">Today</text>
+<text fill="#424844" font-size="10" font-weight="600" id="x-mid" text-anchor="middle" x="312" y="205">Yr 7</text>
+<text fill="#424844" font-size="10" font-weight="600" text-anchor="end" x="585" y="205">Yr 15</text>
+<!-- Area & Lines -->
+<path d="" fill="url(#nominalGrad)" id="nominal-area"></path>
+<path d="" fill="none" id="nominal-line" stroke="#006c51" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<path d="" fill="none" id="real-line" stroke="#10231b" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- End Points -->
+<circle cx="585" cy="20" fill="#006c51" id="nominal-dot" r="5" stroke="#ffffff" stroke-width="2"></circle>
+<circle cx="585" cy="90" fill="#10231b" id="real-dot" r="4.5" stroke="#ffffff" stroke-width="2"></circle>
+</svg>
+</div>
+<!-- 4-Metric Summary Row -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+<div class="bg-surface-container-low rounded-lg p-3">
+<p class="font-label-caps text-label-caps text-on-surface-variant">FINAL NOMINAL</p>
+<p class="font-body-bold text-body-bold text-secondary mt-0.5" id="metric-nominal">₹82.4L</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3">
+<p class="font-label-caps text-label-caps text-on-surface-variant">FINAL REAL</p>
+<p class="font-body-bold text-body-bold text-primary-container mt-0.5" id="metric-real">₹34.4L</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3">
+<p class="font-label-caps text-label-caps text-on-surface-variant">TOTAL INVESTED</p>
+<p class="font-body-bold text-body-bold text-on-surface mt-0.5" id="metric-invested">₹28.2L</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3">
+<p class="font-label-caps text-label-caps text-on-surface-variant">SURPLUS</p>
+<p class="font-body-bold text-body-bold text-on-surface mt-0.5" id="metric-surplus">₹23,000/mo</p>
+</div>
+</div>
+<!-- Tinted Alert Banner (Signal #e86f3a) -->
+<div class="hidden rounded-lg bg-tertiary-fixed/50 border border-tertiary px-3.5 py-2.5 flex items-start gap-2.5" id="warning-banner">
+<span class="material-symbols-outlined text-tertiary shrink-0 mt-0.5">warning</span>
+<p class="font-body-bold text-body-bold text-on-tertiary-fixed" id="warning-text"></p>
+</div>
+</section>
+<!-- 4. Snapshot Controls Card -->
+<section class="bg-surface rounded-xl p-5 space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">SCENARIO MEMORY</p>
+<h2 class="font-headline-md text-headline-md text-primary">Snapshots</h2>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps" id="active-snapshot-badge">Active: Baseline Plan</span>
+</div>
+<!-- Save Snapshot Input + Mint Save Button -->
+<div class="flex items-center gap-2">
+<input class="flex-1 rounded-lg bg-surface-container-low border border-outline-variant px-3.5 py-2.5 font-body-base text-body-base text-on-surface focus:border-secondary focus:ring-0 focus:outline-none" id="snapshot-name-input" placeholder="Name this scenario (e.g., Aggressive SIP)" type="text"/>
+<button class="px-5 py-2.5 rounded-lg bg-secondary text-on-secondary font-body-bold text-body-bold hover:bg-on-secondary-fixed-variant active:scale-95 transition-all duration-200 shrink-0" id="save-snapshot-btn" type="button">Save</button>
+</div>
+<p class="font-body-base text-body-base text-on-surface-variant bg-surface-container-low rounded-lg px-3.5 py-2" id="comparison-note">
+            Comparing current sliders against <strong class="text-primary-container">Baseline Plan</strong>.
+          </p>
+<!-- Saved Snapshots List -->
+<div class="space-y-2.5" id="snapshots-list">
+<!-- Snapshot Item 1 -->
+<div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-surface-container-low">
+<div>
+<p class="font-body-bold text-body-bold text-primary-container">Baseline Plan</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">12 OCT 2024 • ₹15K SIP • 15 YRS</p>
+</div>
+<button class="rewind-btn px-3.5 py-1.5 rounded-full border border-outline text-primary-container font-body-bold text-body-bold hover:bg-surface-container-high active:scale-95 transition-all duration-200 shrink-0" data-snapshot="baseline" type="button">Rewind / Compare</button>
+</div>
+<!-- Snapshot Item 2 -->
+<div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-surface-container-low">
+<div>
+<p class="font-body-bold text-body-bold text-primary-container">Aggressive SIP</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">14 OCT 2024 • ₹22K SIP • 20 YRS</p>
+</div>
+<button class="rewind-btn px-3.5 py-1.5 rounded-full border border-outline text-primary-container font-body-bold text-body-bold hover:bg-surface-container-high active:scale-95 transition-all duration-200 shrink-0" data-snapshot="aggressive" type="button">Rewind / Compare</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- 5. Footer Educational Disclaimer -->
+<footer class="pt-4 pb-6 text-center">
+<p class="font-body-base text-body-base text-on-surface-variant max-w-2xl mx-auto">
+        Educational simulation only. All math runs locally on-device—AI explains concepts but never calculates money.
+      </p>
+</footer>
+</main>
+<!-- Mobile BottomNavBar (Shared Component from JSON) -->
+<nav aria-label="Primary navigation" class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 overflow-x-auto bg-surface">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" href="#home">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-2 active:scale-95 transition-all duration-200" href="#time-travel">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-label-caps text-label-caps">Time Travel</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" href="#micro-sims">
+<span class="material-symbols-outlined">tune</span>
+<span class="font-label-caps text-label-caps">Micro-Sims</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" href="#mentor">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-caps text-label-caps">Mentor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-2 hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" href="#schemes">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-caps text-label-caps">Schemes</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const sliders = {
+        income: document.getElementById('slider-income'),
+        expenses: document.getElementById('slider-expenses'),
+        savings: document.getElementById('slider-savings'),
+        sip: document.getElementById('slider-sip'),
+        returnRate: document.getElementById('slider-return'),
+        inflation: document.getElementById('slider-inflation'),
+        years: document.getElementById('slider-years')
+      };
+
+      const labels = {
+        income: document.getElementById('val-income'),
+        expenses: document.getElementById('val-expenses'),
+        savings: document.getElementById('val-savings'),
+        sip: document.getElementById('val-sip'),
+        returnRate: document.getElementById('val-return'),
+        inflation: document.getElementById('val-inflation'),
+        years: document.getElementById('val-years'),
+        surplusPill: document.getElementById('surplus-pill'),
+        metricNominal: document.getElementById('metric-nominal'),
+        metricReal: document.getElementById('metric-real'),
+        metricInvested: document.getElementById('metric-invested'),
+        metricSurplus: document.getElementById('metric-surplus'),
+        warningBanner: document.getElementById('warning-banner'),
+        warningText: document.getElementById('warning-text')
+      };
+
+      const presets = {
+        baseline: { name: 'Baseline Plan', income: 65000, expenses: 42000, savings: 120000, sip: 15000, returnRate: 12, inflation: 6, years: 15 },
+        aggressive: { name: 'Aggressive SIP', income: 85000, expenses: 45000, savings: 250000, sip: 22000, returnRate: 14, inflation: 6, years: 20 }
+      };
+
+      function formatINR(num) {
+        return '₹' + Math.round(num).toLocaleString('en-IN');
+      }
+
+      function formatCompactINR(num) {
+        if (num >= 10000000) {
+          return '₹' + (num / 10000000).toFixed(2) + 'Cr';
+        }
+        if (num >= 100000) {
+          return '₹' + (num / 100000).toFixed(1) + 'L';
+        }
+        return formatINR(num);
+      }
+
+      function updateSimulation() {
+        const income = Number(sliders.income.value);
+        const expenses = Number(sliders.expenses.value);
+        const savings = Number(sliders.savings.value);
+        const sip = Number(sliders.sip.value);
+        const r = Number(sliders.returnRate.value) / 100;
+        const inf = Number(sliders.inflation.value) / 100;
+        const years = Number(sliders.years.value);
+
+        labels.income.textContent = formatINR(income);
+        labels.expenses.textContent = formatINR(expenses);
+        labels.savings.textContent = formatINR(savings);
+        labels.sip.textContent = formatINR(sip);
+        labels.returnRate.textContent = sliders.returnRate.value + '%';
+        labels.inflation.textContent = sliders.inflation.value + '%';
+        labels.years.textContent = years + ' yrs';
+
+        const surplus = income - expenses;
+        labels.surplusPill.textContent = formatINR(surplus) + '/mo';
+        labels.metricSurplus.textContent = formatINR(surplus) + '/mo';
+
+        // Warnings
+        const warnings = [];
+        if (sip > surplus) {
+          warnings.push('SIP exceeds monthly surplus (' + formatINR(surplus) + '/mo).');
+        }
+        if (r < inf) {
+          warnings.push('Expected return is below inflation; purchasing power may shrink.');
+        }
+
+        if (warnings.length > 0) {
+          labels.warningBanner.classList.remove('hidden');
+          labels.warningText.textContent = warnings.join(' ');
+        } else {
+          labels.warningBanner.classList.add('hidden');
+        }
+
+        // Yearly projection
+        const nominalSeries = [];
+        const realSeries = [];
+        const monthlyRate = r / 12;
+
+        for (let y = 0; y <= years; y++) {
+          const months = y * 12;
+          const fvSavings = savings * Math.pow(1 + r, y);
+          let fvSip = 0;
+          if (months > 0) {
+            if (monthlyRate > 0) {
+              fvSip = sip * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate);
+            } else {
+              fvSip = sip * months;
+            }
+          }
+          const nominal = fvSavings + fvSip;
+          const real = nominal / Math.pow(1 + inf, y);
+          nominalSeries.push(nominal);
+          realSeries.push(real);
+        }
+
+        const finalNominal = nominalSeries[years];
+        const finalReal = realSeries[years];
+        const totalInvested = savings + sip * 12 * years;
+
+        labels.metricNominal.textContent = formatCompactINR(finalNominal);
+        labels.metricReal.textContent = formatCompactINR(finalReal);
+        labels.metricInvested.textContent = formatCompactINR(totalInvested);
+
+        // Update SVG Chart
+        const maxVal = Math.max(finalNominal, 100000);
+        const startX = 40;
+        const endX = 585;
+        const topY = 20;
+        const bottomY = 185;
+        const width = endX - startX;
+        const height = bottomY - topY;
+
+        let nomPath = '';
+        let realPath = '';
+        let nomLastX = startX, nomLastY = bottomY, realLastX = startX, realLastY = bottomY;
+
+        for (let i = 0; i <= years; i++) {
+          const x = startX + (i / years) * width;
+          const yNom = bottomY - (nominalSeries[i] / maxVal) * height;
+          const yReal = bottomY - (realSeries[i] / maxVal) * height;
+          nomPath += (i === 0 ? 'M ' : ' L ') + x.toFixed(1) + ' ' + yNom.toFixed(1);
+          realPath += (i === 0 ? 'M ' : ' L ') + x.toFixed(1) + ' ' + yReal.toFixed(1);
+          if (i === years) {
+            nomLastX = x; nomLastY = yNom;
+            realLastX = x; realLastY = yReal;
+          }
+        }
+
+        const areaPath = nomPath + ` L ${endX} ${bottomY} L ${startX} ${bottomY} Z`;
+        document.getElementById('nominal-line').setAttribute('d', nomPath);
+        document.getElementById('nominal-area').setAttribute('d', areaPath);
+        document.getElementById('real-line').setAttribute('d', realPath);
+        document.getElementById('nominal-dot').setAttribute('cx', nomLastX.toFixed(1));
+        document.getElementById('nominal-dot').setAttribute('cy', nomLastY.toFixed(1));
+        document.getElementById('real-dot').setAttribute('cx', realLastX.toFixed(1));
+        document.getElementById('real-dot').setAttribute('cy', realLastY.toFixed(1));
+
+        document.getElementById('y-max').textContent = formatCompactINR(maxVal);
+        document.getElementById('y-mid').textContent = formatCompactINR(maxVal / 2);
+        document.getElementById('x-mid').textContent = 'Yr ' + Math.round(years / 2);
+        document.getElementById('x-end').textContent = 'Yr ' + years;
+      }
+
+      Object.values(sliders).forEach(slider => {
+        slider.addEventListener('input', updateSimulation);
+      });
+
+      // Snapshot Save & Rewind
+      const snapshotsList = document.getElementById('snapshots-list');
+      const saveBtn = document.getElementById('save-snapshot-btn');
+      const nameInput = document.getElementById('snapshot-name-input');
+      const activeBadge = document.getElementById('active-snapshot-badge');
+      const comparisonNote = document.getElementById('comparison-note');
+
+      function applyPreset(data) {
+        sliders.income.value = data.income;
+        sliders.expenses.value = data.expenses;
+        sliders.savings.value = data.savings;
+        sliders.sip.value = data.sip;
+        sliders.returnRate.value = data.returnRate;
+        sliders.inflation.value = data.inflation;
+        sliders.years.value = data.years;
+        activeBadge.textContent = 'Active: ' + data.name;
+        comparisonNote.innerHTML = 'Comparing current sliders against <strong class="text-primary-container">' + data.name + '</strong>.';
+        updateSimulation();
+      }
+
+      document.querySelectorAll('.rewind-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-snapshot');
+          if (presets[key]) applyPreset(presets[key]);
+        });
+      });
+
+      saveBtn.addEventListener('click', () => {
+        const label = nameInput.value.trim() || 'Custom Scenario';
+        const key = 'custom_' + Date.now();
+        presets[key] = {
+          name: label,
+          income: Number(sliders.income.value),
+          expenses: Number(sliders.expenses.value),
+          savings: Number(sliders.savings.value),
+          sip: Number(sliders.sip.value),
+          returnRate: Number(sliders.returnRate.value),
+          inflation: Number(sliders.inflation.value),
+          years: Number(sliders.years.value)
+        };
+
+        const item = document.createElement('div');
+        item.className = 'flex items-center justify-between gap-3 p-3 rounded-lg bg-surface-container-low';
+        item.innerHTML = `
+          <div>
+            <p class="font-body-bold text-body-bold text-primary-container">${label}</p>
+            <p class="font-label-caps text-label-caps text-on-surface-variant">JUST NOW • ${formatCompactINR(presets[key].sip)} SIP • ${presets[key].years} YRS</p>
+          </div>
+          <button type="button" data-snapshot="${key}" class="rewind-btn px-3.5 py-1.5 rounded-full border border-outline text-primary-container font-body-bold text-body-bold hover:bg-surface-container-high active:scale-95 transition-all duration-200 shrink-0">Rewind / Compare</button>
+        `;
+        item.querySelector('.rewind-btn').addEventListener('click', () => applyPreset(presets[key]));
+        snapshotsList.prepend(item);
+        nameInput.value = '';
+        activeBadge.textContent = 'Active: ' + label;
+      });
+
+      updateSimulation();
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "salary-day",
+    "date": "Day 1",
+    "title": "Salary credited",
+    "body": "Before spending rises, decide how much of your surplus to move towards savings.",
+    "mode": "time-travel",
+    "cta": "Plan in Time Travel"
+  },
+  {
+    "id": "rent-due",
+    "date": "Day 5",
+    "title": "Rent & fixed bills due",
+    "body": "Check your monthly surplus after fixed costs. A negative surplus is an early warning sign.",
+    "mode": "time-travel",
+    "cta": "Check surplus"
+  },
+  {
+    "id": "sip-day",
+    "date": "Day 10",
+    "title": "SIP day",
+    "body": "Does your monthly SIP still fit your goals? Test a smaller or larger amount and compare.",
+    "mode": "time-travel",
+    "cta": "Test your SIP"
+  },
+  {
+    "id": "scam-check",
+    "date": "Day 18",
+    "title": "Mid-month scam check",
+    "body": "A 60-second UPI drill: would you spot a collect-request trick before approving?",
+    "mode": "micro-sims",
+    "cta": "Play UPI sim"
+  },
+  {
+    "id": "crash-drill",
+    "date": "Day 25",
+    "title": "Market wobble drill",
+    "body": "Practice staying calm before a real crash: take the 60-second panic-test.",
+    "mode": "crash",
+    "cta": "Take panic-test"
+  },
+  {
+    "id": "review",
+    "date": "Day 28",
+    "title": "Month-end privacy review",
+    "body": "See what stays on your device and what would leave it before your next AI request.",
+    "mode": "privacy",
+    "cta": "Open Privacy Inspector"
+  }
+]

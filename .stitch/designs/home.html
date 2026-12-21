@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Finance Sandbox — Home</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#e86f3a",
+            "surface-tint": "#4f6359",
+            "surface-container-low": "#f6f4ee",
+            "tertiary-fixed-dim": "#e4bdbe",
+            "surface-container": "#efeeec",
+            "surface-container-highest": "#d8d4c8",
+            "primary-container": "#10231b",
+            "on-tertiary-fixed": "#2b1617",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-primary-fixed": "#0c1f17",
+            "on-surface": "#10231b",
+            "background": "#f6f4ee",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#e4e2e0",
+            "tertiary-fixed": "#fbe3d0",
+            "secondary-container": "#8ff6d0",
+            "surface-dim": "#dbdad8",
+            "on-error-container": "#93000a",
+            "outline-variant": "#c2c8c3",
+            "on-background": "#10231b",
+            "on-surface-variant": "#4a4a40",
+            "on-tertiary-container": "#a07f7f",
+            "surface-container-high": "#e9e8e6",
+            "outline": "#10231b",
+            "on-secondary-fixed": "#002117",
+            "primary-fixed": "#d1e8db",
+            "tertiary-container": "#2f191a",
+            "inverse-on-surface": "#f2f0ee",
+            "surface-bright": "#fbf9f7",
+            "primary": "#000905",
+            "on-tertiary-fixed-variant": "#5b4041",
+            "on-secondary-container": "#007257",
+            "on-secondary-fixed-variant": "#00513d",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#73d9b5",
+            "on-primary-fixed-variant": "#374b42",
+            "secondary-fixed": "#8ff6d0",
+            "inverse-primary": "#b6ccbf",
+            "surface": "#ffffff",
+            "on-primary-container": "#778c81",
+            "primary-fixed-dim": "#b6ccbf",
+            "secondary": "#006c51",
+            "on-error": "#ffffff",
+            "tertiary": "#e86f3a",
+            "inverse-surface": "#30312f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "32px",
+            "space-xl": "32px",
+            "space-md": "16px",
+            "space-sm": "8px",
+            "gutter": "16px",
+            "space-xs": "4px",
+            "space-lg": "24px"
+          },
+          "fontFamily": {
+            "display-lg": ["Noto Sans"],
+            "body-bold": ["Noto Sans"],
+            "stat-lg": ["Noto Sans"],
+            "body-base": ["Noto Sans"],
+            "label-caps": ["Noto Sans"],
+            "headline-md": ["Noto Sans"]
+          },
+          "fontSize": {
+            "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "body-bold": ["16px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "600" }],
+            "stat-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-base": ["16px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400" }],
+            "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.15em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .wealth-ring {
+      background: conic-gradient(#006c51 0% 68%, #e4e2e0 68% 100%);
+    }
+    .wealth-ring-sm {
+      background: conic-gradient(#006c51 0% 68%, #d8d4c8 68% 100%);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface-container-low text-on-surface font-body-base text-body-base antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-4 py-2 bg-surface-container-low border-b border-outline-variant">
+<div class="flex items-center gap-3 min-w-0">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-container text-secondary-container shrink-0">
+<span class="material-symbols-outlined" data-icon="currency_rupee">currency_rupee</span>
+</div>
+<div class="min-w-0">
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight truncate">Finance Sandbox</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant truncate">Calm ₹ money practice</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<!-- Calendar Nudges -->
+<button aria-label="Calendar Nudges" class="relative flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="absolute top-1 right-1 flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-error text-on-error font-label-caps text-label-caps leading-none">2</span>
+</button>
+<!-- Privacy Inspector -->
+<button aria-label="Privacy Inspector" class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</button>
+<!-- Compact WealthScore Ring -->
+<div class="relative flex items-center justify-center w-10 h-10 rounded-full wealth-ring-sm p-[3px]" title="WealthScore 68/100">
+<div class="flex items-center justify-center w-full h-full rounded-full bg-surface-container-low">
+<span class="font-label-caps text-label-caps text-on-surface tracking-normal">68</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-3xl mx-auto px-4 pt-4 pb-28 space-y-6">
+<!-- Hero Section -->
+<section class="relative overflow-hidden rounded-xl bg-primary-container text-on-primary p-6 border border-outline">
+<!-- Subtle ambient glow -->
+<div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-secondary/25 blur-2xl"></div>
+<div class="pointer-events-none absolute -bottom-16 -left-12 w-40 h-40 rounded-full bg-error/20 blur-2xl"></div>
+<div class="relative z-10 space-y-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-tint/40 text-secondary-container font-label-caps text-label-caps">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+          LOCAL-FIRST SANDBOX
+        </span>
+<h2 class="font-display-lg text-display-lg text-on-primary">
+          Try the money decision before it happens for real
+        </h2>
+<p class="font-body-base text-body-base text-inverse-primary">
+          Interactive ₹ simulations, 60-second drills, and a plain-language mentor—with zero quizzes or jargon.
+        </p>
+<div class="flex flex-col sm:flex-row gap-3 pt-2">
+<button class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-secondary text-on-secondary font-body-bold text-body-bold hover:bg-on-secondary-container transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>Open Time Travel</span>
+</button>
+<button class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-outline-variant text-on-primary font-body-bold text-body-bold hover:bg-surface-tint/30 transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span>Play today's 60s sim</span>
+</button>
+</div>
+</div>
+</section>
+<!-- WealthScore Summary Card -->
+<section class="rounded-xl bg-surface border border-outline-variant p-5 space-y-5">
+<div class="flex items-center justify-between gap-4">
+<div class="space-y-1">
+<p class="font-label-caps text-label-caps text-on-surface-variant">WEALTHSCORE</p>
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md text-on-surface">Steady</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps">68 / 100</span>
+</div>
+</div>
+<!-- Circular Conic-Gradient Progress Ring -->
+<div class="relative flex items-center justify-center w-20 h-20 rounded-full wealth-ring p-1.5 shrink-0">
+<div class="flex flex-col items-center justify-center w-full h-full rounded-full bg-surface">
+<span class="font-stat-lg text-stat-lg text-on-surface leading-none tabular-nums">68</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant leading-none mt-0.5">/100</span>
+</div>
+</div>
+</div>
+<!-- Weakest-pillar callout -->
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-error" data-icon="priority_high">priority_high</span>
+<span class="font-body-bold text-body-bold">Weakest pillar: Emergency Fund</span>
+</div>
+<!-- 4 Mini Horizontal Pillar Bars -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<div class="flex justify-between items-center">
+<span class="font-body-base text-body-base text-on-surface">Emergency Fund</span>
+<span class="font-body-bold text-body-bold text-error tabular-nums">45%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-error w-[45%]"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center">
+<span class="font-body-base text-body-base text-on-surface">Debt Health</span>
+<span class="font-body-bold text-body-bold text-secondary tabular-nums">82%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-secondary w-[82%]"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center">
+<span class="font-body-base text-body-base text-on-surface">Savings Rate</span>
+<span class="font-body-bold text-body-bold text-secondary tabular-nums">74%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-secondary w-[74%]"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center">
+<span class="font-body-base text-body-base text-on-surface">Protection</span>
+<span class="font-body-bold text-body-bold text-secondary tabular-nums">70%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-secondary w-[70%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Today's Nudge Card -->
+<section class="rounded-xl bg-surface border border-outline-variant p-5 space-y-4">
+<div class="flex items-center justify-between gap-2">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps">TODAY</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">1 of 3 completed</span>
+</div>
+<div class="space-y-1.5">
+<h3 class="font-headline-md text-headline-md text-on-surface">Review your monthly SIP or emergency buffer</h3>
+<p class="font-body-base text-body-base text-on-surface-variant">
+          Your ₹23,000 monthly surplus can top up your emergency fund to 4 months before increasing equity SIPs.
+        </p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-outline text-on-surface font-body-bold text-body-bold hover:bg-surface-container transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span>Open calendar nudges</span>
+</button>
+</section>
+<!-- Privacy Summary Card -->
+<section class="rounded-xl bg-secondary-container/30 border border-secondary/30 p-5 space-y-3">
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-body-bold text-body-bold text-on-surface">100% local on your device</h3>
+<p class="font-body-base text-body-base text-on-surface-variant">
+            All financial math and personal numbers stay on your phone. Nothing is uploaded or sold.
+          </p>
+</div>
+</div>
+<div>
+<button class="inline-flex items-center gap-1.5 text-secondary font-body-bold text-body-bold hover:underline" type="button">
+<span>Open Privacy Inspector</span>
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Explore the Sandbox Section -->
+<section class="space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Explore the Sandbox</h3>
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+            SIP vs FD • 85
+          </span>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+            Term Cover • 90
+          </span>
+</div>
+</div>
+<!-- 6 Mode Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<!-- 1. Time Travel -->
+<a class="group flex items-center justify-between gap-3 p-4 rounded-xl bg-surface border border-outline-variant hover:bg-surface-container transition-all duration-200 active:scale-95" href="#time-travel">
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-fixed text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</div>
+<div>
+<h4 class="font-body-bold text-body-bold text-on-surface">Time Travel</h4>
+<p class="font-body-base text-body-base text-on-surface-variant">See ₹10k/mo compound over 5–20 years.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface shrink-0" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<!-- 2. Daily 60s Micro-Sims -->
+<a class="group flex items-center justify-between gap-3 p-4 rounded-xl bg-surface border border-outline-variant hover:bg-surface-container transition-all duration-200 active:scale-95" href="#micro-sims">
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</div>
+<div>
+<h4 class="font-body-bold text-body-bold text-on-surface">Daily 60s Micro-Sims</h4>
+<p class="font-body-base text-body-base text-on-surface-variant">Quick, real-life ₹ trade-off drills.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface shrink-0" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<!-- 3. 60s Market Crash Panic-Test -->
+<a class="group flex items-center justify-between gap-3 p-4 rounded-xl bg-surface border border-outline-variant hover:bg-surface-container transition-all duration-200 active:scale-95" href="#crash">
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed shrink-0">
+<span class="material-symbols-outlined" data-icon="trending_down">trending_down</span>
+</div>
+<div>
+<h4 class="font-body-bold text-body-bold text-on-surface">60s Market Crash Panic-Test</h4>
+<p class="font-body-base text-body-base text-on-surface-variant">Practice staying calm when Nifty drops 30%.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface shrink-0" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<!-- 4. Vernacular Voice Mentor -->
+<a class="group flex items-center justify-between gap-3 p-4 rounded-xl bg-surface border border-outline-variant hover:bg-surface-container transition-all duration-200 active:scale-95" href="#mentor">
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-fixed text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</div>
+<div>
+<h4 class="font-body-bold text-body-bold text-on-surface">Vernacular Voice Mentor</h4>
+<p class="font-body-base text-body-base text-on-surface-variant">Plain-language answers in your language.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface shrink-0" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<!-- 5. Gov Scheme & Tax Hunter -->
+<a class="group flex items-center justify-between gap-3 p-4 rounded-xl bg-surface border border-outline-variant hover:bg-surface-container transition-all duration-200 active:scale-95" href="#schemes">
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<h4 class="font-body-bold text-body-bold text-on-surface">Gov Scheme &amp; Tax Hunter</h4>
+<p class="font-body-base text-body-base text-on-surface-variant">PPF, NPS, Sukanya &amp; 80C vs New Regime.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface shrink-0" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<!-- 6. Anonymous Leaderboard -->
+<a class="group flex items-center justify-between gap-3 p-4 rounded-xl bg-surface border border-outline-variant hover:bg-surface-container transition-all duration-200 active:scale-95" href="#leaderboard">
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-surface-container-high text-on-surface shrink-0">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+</div>
+<div>
+<h4 class="font-body-bold text-body-bold text-on-surface">Anonymous Leaderboard</h4>
+<p class="font-body-base text-body-base text-on-surface-variant">Compare WealthScore habits privately.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface shrink-0" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- Your Starting Numbers Card -->
+<section class="rounded-xl bg-surface border border-outline-variant p-5 space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface">Your Starting Numbers</h3>
+<span class="font-label-caps text-label-caps text-on-surface-variant">LOCAL PROFILE</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="flex items-center justify-between py-3">
+<span class="font-body-base text-body-base text-on-surface-variant">Monthly Income</span>
+<span class="font-body-bold text-body-bold text-on-surface tabular-nums">₹65,000</span>
+</div>
+<div class="flex items-center justify-between py-3">
+<span class="font-body-base text-body-base text-on-surface-variant">Monthly Expenses</span>
+<span class="font-body-bold text-body-bold text-on-surface tabular-nums">₹42,000</span>
+</div>
+<div class="flex items-center justify-between py-3">
+<span class="font-body-base text-body-base text-on-surface-variant">Emergency Fund</span>
+<span class="font-body-bold text-body-bold text-on-surface tabular-nums">₹1,20,000</span>
+</div>
+<div class="flex items-center justify-between pt-3">
+<span class="font-body-bold text-body-bold text-on-surface">Monthly Surplus</span>
+<span class="font-body-bold text-body-bold text-secondary tabular-nums">₹23,000</span>
+</div>
+</div>
+</section>
+<!-- Footer Disclaimer -->
+<footer class="pt-2 pb-4 text-center">
+<p class="font-body-base text-body-base text-on-surface-variant">
+        Educational sandbox only. All math runs locally on-device; AI explains concepts but never calculates your money.
+      </p>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Primary" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 overflow-x-auto no-scrollbar bg-surface border-t border-outline-variant">
+<!-- Active: Home -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-2 transition-all duration-200 active:scale-95 shrink-0" href="#home">
+<span class="material-symbols-outlined" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-caps text-label-caps mt-0.5">Home</span>
+</a>
+<!-- Inactive: Time Travel -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-full px-4 py-2 transition-all duration-200 active:scale-95 shrink-0" href="#time-travel">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-caps text-label-caps mt-0.5">Time Travel</span>
+</a>
+<!-- Inactive: Micro-Sims -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-full px-4 py-2 transition-all duration-200 active:scale-95 shrink-0" href="#micro-sims">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+<span class="font-label-caps text-label-caps mt-0.5">Micro-Sims</span>
+</a>
+<!-- Inactive: Mentor -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-full px-4 py-2 transition-all duration-200 active:scale-95 shrink-0" href="#mentor">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-caps text-label-caps mt-0.5">Mentor</span>
+</a>
+<!-- Inactive: Schemes -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-full px-4 py-2 transition-all duration-200 active:scale-95 shrink-0" href="#schemes">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="font-label-caps text-label-caps mt-0.5">Schemes</span>
+</a>
+</nav>
+</body></html>
