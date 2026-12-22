@@ -3,11 +3,12 @@
     "id": "fee-trap-1",
     "kind": "fine-print",
     "title": "Instant personal loan offer",
-    "lines": [
-      "0% interest for the first 30 days*",
-      "Processing fee: 3% of loan amount, deducted upfront",
-      "Late fee: ₹750 + GST per missed EMI",
-      "*After 30 days, 36% p.a. applies on the remaining balance"
+    "headlineCostPaise": 10000000,
+    "clauses": [
+      { "id": "intro-rate", "text": "0% interest for the first 30 days*" },
+      { "id": "processing-fee", "text": "Processing fee: 3% of loan amount, deducted upfront", "trap": { "kind": "fee", "note": "A 3% upfront fee on ₹1,00,000 is ₹3,000.", "costPaise": 300000 } },
+      { "id": "late-fee", "text": "Late fee: ₹750 + GST per missed EMI", "trap": { "kind": "fee", "note": "A missed EMI adds a ₹750 fee plus GST.", "costPaise": 88500 } },
+      { "id": "post-intro-rate", "text": "*After 30 days, 36% p.a. applies on the remaining balance", "trap": { "kind": "rate", "note": "The promotional rate ends after 30 days; 36% p.a. can make the remaining balance expensive.", "costPaise": 3600000 } }
     ],
     "question": "What is the real risk here?",
     "options": [
@@ -21,11 +22,12 @@
     "id": "card-trap-2",
     "kind": "fine-print",
     "title": "Credit card ‘low monthly EMI’ offer",
-    "lines": [
-      "Convert your ₹40,000 bill to 6 EMIs of just ₹7,200/month",
-      "One-time processing fee: ₹999",
-      "Interest: 18% p.a. reducing balance",
-      "Note: new purchases will also be billed as EMIs by default"
+    "headlineCostPaise": 4000000,
+    "clauses": [
+      { "id": "emi-total", "text": "Convert your ₹40,000 bill to 6 EMIs of just ₹7,200/month", "trap": { "kind": "rate", "note": "Six EMIs total ₹43,200 — ₹3,200 more than the original bill.", "costPaise": 320000 } },
+      { "id": "card-fee", "text": "One-time processing fee: ₹999", "trap": { "kind": "fee", "note": "The processing fee adds ₹999.", "costPaise": 99900 } },
+      { "id": "card-interest", "text": "Interest: 18% p.a. reducing balance", "trap": { "kind": "rate", "note": "Interest is charged on the reducing balance; compare the total payable with paying in full." } },
+      { "id": "auto-emi", "text": "Note: new purchases will also be billed as EMIs by default", "trap": { "kind": "limit", "note": "Future purchases may be converted automatically. Check the setting and opt out if unwanted." } }
     ],
     "question": "What should you check before tapping ‘Convert’?",
     "options": [
@@ -39,11 +41,12 @@
     "id": "insurance-trap-3",
     "kind": "fine-print",
     "title": "‘Free’ accident cover with your new phone",
-    "lines": [
-      "Free accidental damage cover for 12 months",
-      "Cover applies only to the screen and only once",
-      "Claim requires a police FIR and a ₹1,500 deductible",
-      "Auto-renews at ₹199/month unless cancelled 7 days before renewal"
+    "headlineCostPaise": 0,
+    "clauses": [
+      { "id": "free-cover", "text": "Free accidental damage cover for 12 months" },
+      { "id": "cover-limit", "text": "Cover applies only to the screen and only once", "trap": { "kind": "limit", "note": "The cover is limited to one screen claim." } },
+      { "id": "deductible", "text": "Claim requires a police FIR and a ₹1,500 deductible", "trap": { "kind": "fee", "note": "A valid claim still requires a ₹1,500 deductible.", "costPaise": 150000 } },
+      { "id": "auto-renew", "text": "Auto-renews at ₹199/month unless cancelled 7 days before renewal", "trap": { "kind": "renewal", "note": "If not cancelled in time, a year of renewal costs ₹2,388.", "costPaise": 238800 } }
     ],
     "question": "What is the catch?",
     "options": [

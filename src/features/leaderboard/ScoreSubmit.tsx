@@ -65,6 +65,11 @@ export function ScoreSubmit({ challengeId, score, state, setState, onOutbound }:
         />
         <button
           type="button"
+          onClick={() => { const names=['CalmTiger','MintFox','SteadyPanda','QuietLotus','BrightOwl']; const clean=`${names[Math.floor(Math.random()*names.length)]}_${Math.floor(100+Math.random()*900)}`; handleChange(clean); }}
+          className="rounded-xl border border-mint/40 bg-mint/10 px-4 py-2 text-sm font-bold text-mint"
+        >Reroll</button>
+        <button
+          type="button"
           onClick={submit}
           disabled={status === 'sending' || status === 'done'}
           className="rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-50"

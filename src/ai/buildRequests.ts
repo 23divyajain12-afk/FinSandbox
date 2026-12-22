@@ -60,15 +60,15 @@ export function buildMentorScrub(
 export function buildSchemesScrub(
   profile: LocalProfile,
   language: Language,
-  opts: { occupation?: SchemesRequest['profile']['occupation']; taxRegime?: SchemesRequest['profile']['taxRegime']; query?: string },
+  opts: { occupation?: SchemesRequest['profile']['occupation']; taxRegime?: SchemesRequest['profile']['taxRegime']; ageBand?: SchemesRequest['profile']['ageBand']; incomeBand?: IncomeBand; query?: string },
 ): ScrubResult<SchemesRequest> {
   const annualBand = bandMonthlyIncome(profile.monthlyIncomePaise) as IncomeBand;
   return scrubSchemesRequest({
     language,
     profile: {
-      ageBand: profile.ageBand,
+      ageBand: opts.ageBand ?? profile.ageBand,
       occupation: opts.occupation,
-      annualIncomeBand: annualBand,
+      annualIncomeBand: opts.incomeBand ?? annualBand,
       taxRegime: opts.taxRegime,
       goalCategories: profile.goals.map((g) => g.category),
     },

@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { env } from './env.js';
+import { scenariosRouter } from './routes/scenarios.js';
 import { healthRouter } from './routes/health.js';
 import { mentorRouter } from './routes/mentor.js';
 import { schemesRouter } from './routes/schemes.js';
@@ -17,6 +18,7 @@ export function createApp() {
   app.use('/api/mentor', mentorRouter);
   app.use('/api/schemes', schemesRouter);
   app.use('/api/leaderboard', leaderboardRouter);
+  app.use('/api/scenarios', scenariosRouter);
 
   app.use(errorHandler);
   return app;

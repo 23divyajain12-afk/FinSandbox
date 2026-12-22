@@ -117,6 +117,14 @@ export const LeaderboardListQuerySchema = z
   })
   .strict();
 
+export const ScenarioGenerateRequestSchema = z
+  .object({
+    kind: z.enum(['upi-scam', 'fine-print']),
+    language: LanguageSchema,
+    avoidIds: z.array(z.string().min(1).max(80)).max(10),
+  })
+  .strict();
+
 export type MentorRequestInput = z.infer<typeof MentorRequestSchema>;
 export type MentorResponseOutput = z.infer<typeof MentorResponseSchema>;
 export type SchemesRequestInput = z.infer<typeof SchemesRequestSchema>;

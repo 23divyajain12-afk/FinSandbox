@@ -38,6 +38,12 @@ export interface TimeTravelInput {
   expectedReturnBps: Bps;
   inflationBps: Bps;
   horizonYears: number;
+  loanPrincipalPaise?: Paise;
+  loanAnnualRateBps?: Bps;
+  emiTenureMonths?: number;
+  emiPrepaymentPaise?: Paise;
+  emergencyFundPct?: number;
+  creditUtilizationBps?: Bps;
 }
 
 export interface ProjectionPoint {
@@ -88,6 +94,13 @@ export interface SimResult {
   completedAt: string;
 }
 
+export interface SimLogEntry {
+  dayKey: string; // YYYY-MM-DD local
+  challengeId: ChallengeId;
+  score: number; // 0..100
+  completedAt: string;
+}
+
 export interface LocalAppState {
   schemaVersion: 1;
   profile: LocalProfile;
@@ -102,6 +115,8 @@ export interface LocalAppState {
   activeSnapshotId?: string;
   baselineSnapshotId?: string;
   nudgesDone: Record<string, boolean>;
+  simLog: SimLogEntry[]; // append-only history of finished sims (cap ~90), powers the streak badge
+  outboundLog?: { label: string; at: string; mode: 'preview' | 'sent' }[];
   anonHandle?: string;
 }
 
@@ -215,7 +230,65 @@ export interface ApiErrorBody {
   };
 }
 
+// --- Micro-sim scenario contracts (shared by fixtures, UI and the generation API) ---
+
+export type MicroSimKind = 'upi-scam' | 'fine-print';
+
+export interface UpiClue {
+  id: string;
+  label: string; // exact text shown as a tappable highlight inside the mock message
+  hint: string; // revealed when the user inspects the clue
+}
+
+export interface UpiScenarioData {
+  id: string;
+  kind: 'upi-scam';
+  prompt: string; // one-line situation narration
+  amountPaise: Paise;
+  channel: string; // fake SMS sender header, e.g. "BX-KYCBNK"
+  messageLines: string[]; // the mock SMS / collect-request body; clue labels appear verbatim in these lines
+  clues: UpiClue[];
+  options: { id: string; label: string; safe: boolean; explanation: string }[];
+}
+
+export type FinePrintTrapKind = 'fee' | 'rate' | 'limit' | 'renewal';
+
+export interface FinePrintClause {
+  id: string;
+  text: string;
+  trap?: {
+    kind: FinePrintTrapKind;
+    note: string; // shown when the clause is tapped
+    costPaise?: Paise; // optional hidden cost added to the live "True 1-Year Cost" counter
+  };
+}
+
+export interface FinePrintCaseData {
+  id: string;
+  kind: 'fine-print';
+  title: string;
+  headlineCostPaise: Paise; // advertised / sticker 1-year cost
+  clauses: FinePrintClause[];
+  question: string;
+  options: { id: string; label: string; correct: boolean; explanation: string }[];
+  trap: string; // one-line summary of the core trap
+}
+
+export type MicroScenarioData = UpiScenarioData | FinePrintCaseData;
+
+export interface ScenarioGenerateRequest {
+  kind: MicroSimKind;
+  language: Language;
+  avoidIds: string[]; // scenario ids already seen this session, max 10
+}
+
+export interface ScenarioGenerateResponse {
+  scenario: MicroScenarioData;
+  meta: { provider: AiProviderId; language: Language; fallback?: boolean };
+}
+
 export interface AIProvider {
   mentor(req: MentorRequest): Promise<MentorResponse>;
   schemes(req: SchemesRequest): Promise<SchemesResponse>;
+  scenario(req: ScenarioGenerateRequest): Promise<ScenarioGenerateResponse>;
 }

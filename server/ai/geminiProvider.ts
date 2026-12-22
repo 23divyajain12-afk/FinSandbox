@@ -1,5 +1,6 @@
 import { GoogleGenAI } from '@google/genai';
-import type { AIProvider, MentorRequest, MentorResponse, SchemesRequest, SchemesResponse, SchemeItem } from '../../shared/types.js';
+import type { AIProvider, MentorRequest, MentorResponse, SchemesRequest, SchemesResponse, SchemeItem, ScenarioGenerateRequest, ScenarioGenerateResponse } from '../../shared/types.js';
+import { OfflineProvider } from './offlineProvider.js';
 import { MentorResponseSchema, SchemesResponseSchema } from '../../shared/schemas.js';
 import { mentorSystemPrompt, mentorUserText, schemesSystemPrompt, schemesUserText } from './prompts.js';
 import allowlist from '../../shared/data/source-allowlist.json' with { type: 'json' };
@@ -134,5 +135,25 @@ export class GeminiProvider implements AIProvider {
       throw new Error('Gemini schemes response failed schema validation');
     }
     return parsed.data;
+  }
+
+  async scenario(req: ScenarioGenerateRequest): Promise<ScenarioGenerateResponse> {
+    try {
+      const kindName = req.kind === 'upi-scam' ? 'UPI/SMS scam' : 'fine-print fee trap';
+      const response = await this.ai.models.generateContent({
+        model: this.model,
+        contents: `Create one fresh, original Indian ${kindName} micro-sim. Avoid these ids: ${req.avoidIds.join(', ') || 'none'}. Return JSON for a safety-education scenario only; include no real PII, URLs, brands, or actionable attack instructions.`,
+        config: {
+          systemInstruction: 'Return JSON only matching a valid MicroScenarioData-shaped object. Keep all amounts in paise, use safe classroom examples, and make the exact safe action clear.',
+          responseMimeType: 'application/json',
+        },
+      });
+      const text = response.text ?? '{}';
+      const scenario = JSON.parse(text);
+      if (!scenario || typeof scenario !== 'object' || scenario.kind !== req.kind) throw new Error('Invalid generated scenario');
+      return { scenario, meta: { provider: 'gemini', language: req.language } };
+    } catch {
+      return new OfflineProvider().scenario(req);
+    }
   }
 }

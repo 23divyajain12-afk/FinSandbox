@@ -4,6 +4,8 @@ import type {
   LeaderboardSubmitResponse,
   MentorRequest,
   MentorResponse,
+  ScenarioGenerateRequest,
+  ScenarioGenerateResponse,
   SchemesRequest,
   SchemesResponse,
 } from '@shared/types';
@@ -48,6 +50,10 @@ export function requestMentor(req: MentorRequest): Promise<MentorResponse> {
 
 export function requestSchemes(req: SchemesRequest): Promise<SchemesResponse> {
   return postJson<SchemesResponse>('/api/schemes', req);
+}
+
+export function requestScenario(req: ScenarioGenerateRequest): Promise<ScenarioGenerateResponse> {
+  return postJson<ScenarioGenerateResponse>('/api/scenarios/generate', req);
 }
 
 export async function getLeaderboard(challengeId: string, limit = 20): Promise<LeaderboardListResponse> {

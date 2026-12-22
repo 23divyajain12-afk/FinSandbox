@@ -23,5 +23,7 @@ export const defaultState: LocalAppState = {
   sims: {},
   snapshots: [],
   nudgesDone: {},
+  simLog: [],
+  outboundLog: [],
   anonHandle: '',
 };

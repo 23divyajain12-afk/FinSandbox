@@ -41,7 +41,7 @@ export function Drawer({ open, title, subtitle, onClose, children }: DrawerProps
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-sand shadow-2xl"
+        className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-sand shadow-2xl lg:max-w-4xl lg:w-[min(90vw,1024px)]"
       >
         <div className="flex items-start justify-between gap-4 border-b border-ink/10 bg-white px-5 py-4">
           <div>

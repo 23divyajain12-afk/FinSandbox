@@ -29,6 +29,7 @@ export function App() {
   const [scoreOpen, setScoreOpen] = useState(false);
   const [mentorDraft, setMentorDraft] = useState('');
   const [lastOutbound, setLastOutbound] = useState<OutboundPreview | null>(null);
+  const [nudgeToast, setNudgeToast] = useState<{ title: string; target: AppMode | 'privacy'; cta: string } | null>(null);
 
   const language = state.settings.language;
   const score = useMemo(() => computeWealthScore(state.profile, state.sims), [state.profile, state.sims]);
@@ -44,6 +45,18 @@ export function App() {
   const pendingNudges = NUDGE_IDS.filter((id) => !state.nudgesDone[id]).length;
   const sortedPillars = [...PILLAR_ORDER].sort((a, b) => score.pillars[a].score - score.pillars[b].score);
   const weakest = sortedPillars[0]!;
+  const emergencyMonths = state.profile.monthlyExpensesPaise > 0
+    ? state.profile.emergencyFundPaise / state.profile.monthlyExpensesPaise
+    : 0;
+  const uniqueDays = [...new Set((state.simLog ?? []).map((entry) => entry.dayKey))].sort().reverse();
+  let streak = 0;
+  let cursor = new Date();
+  const localKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  for (const dayKey of uniqueDays) {
+    if (dayKey !== localKey(cursor)) break;
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
 
   const setLanguage = (next: Language) => {
     setState((s) => ({ ...s, settings: { ...s.settings, language: next } }));
@@ -128,6 +141,13 @@ export function App() {
               <span aria-hidden="true">🛡️</span>
               <span className="hidden md:inline">Privacy</span>
             </button>
+            <div className="hidden items-center gap-2 rounded-full border border-ink/10 bg-white px-3 py-1.5 md:flex" aria-label={`${emergencyMonths.toFixed(1)} months emergency runway and ${streak} day streak`}>
+              <div className="w-16">
+                <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-wide text-ink/45"><span>Runway</span><span>{emergencyMonths.toFixed(1)}m</span></div>
+                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink/10"><div className="h-full rounded-full bg-mint" style={{ width: `${Math.min(100, emergencyMonths / 6 * 100)}%` }} /></div>
+              </div>
+              <span className="rounded-full bg-signal/10 px-2 py-1 text-[10px] font-bold text-signal">🔥 {streak}d</span>
+            </div>
             <button
               type="button"
               onClick={() => setScoreOpen(true)}
@@ -209,10 +229,21 @@ export function App() {
               onNavigate={setMode}
             />
           )}
-          {mode === 'schemes' && <SchemesScreen state={state} setState={setState} onOutbound={setLastOutbound} />}
+          {mode === 'schemes' && <SchemesScreen state={state} setState={setState} onOutbound={setLastOutbound} onOpenTimeTravel={() => setMode('time-travel')} />}
           {mode === 'leaderboard' && <LeaderboardScreen state={state} setState={setState} />}
         </main>
       </div>
+
+      {nudgeToast && (
+        <button
+          type="button"
+          onClick={() => { openFromNudge(nudgeToast.target); setNudgeToast(null); }}
+          className="fixed bottom-5 left-1/2 z-[55] flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-mint/30 bg-ink px-4 py-3 text-left text-white shadow-2xl"
+        >
+          <span><span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-mint">Calendar nudge</span><span className="mt-0.5 block text-sm font-semibold">{nudgeToast.title}</span></span>
+          <span className="shrink-0 rounded-full bg-mint px-3 py-1.5 text-xs font-bold">{nudgeToast.cta} →</span>
+        </button>
+      )}
 
       <footer className="border-t border-ink/10 bg-white/50">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs leading-relaxed text-ink/50 sm:flex-row sm:items-center sm:justify-between">
@@ -267,6 +298,7 @@ export function App() {
         score={score}
         mentorDraft={mentorDraft}
         lastOutbound={lastOutbound}
+        onClearLog={() => { setLastOutbound(null); setState((s) => ({ ...s, outboundLog: [] })); }}
       />
 
       <CalendarNudgesDrawer
@@ -275,6 +307,7 @@ export function App() {
         state={state}
         setState={setState}
         onOpen={openFromNudge}
+        onToast={setNudgeToast}
       />
     </div>
   );

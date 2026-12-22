@@ -28,13 +28,16 @@ interface SchemesScreenProps {
   state: LocalAppState;
   setState: Dispatch<SetStateAction<LocalAppState>>;
   onOutbound: (preview: OutboundPreview) => void;
+  onOpenTimeTravel?: () => void;
 }
 
-export function SchemesScreen({ state, setState, onOutbound }: SchemesScreenProps) {
+export function SchemesScreen({ state, setState, onOutbound, onOpenTimeTravel }: SchemesScreenProps) {
   const language = state.settings.language;
   const [occupation, setOccupation] = useState<Occupation | ''>('');
   const [taxRegime, setTaxRegime] = useState<TaxRegime>('unsure');
   const [query, setQuery] = useState('');
+  const [ageBand, setAgeBand] = useState(state.profile.ageBand ?? '25-34');
+  const [incomeBand, setIncomeBand] = useState<'under-25k'|'25k-50k'|'50k-1l'|'1l-2l'|'2l-plus'>('50k-1l');
   const [response, setResponse] = useState<SchemesResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -44,9 +47,11 @@ export function SchemesScreen({ state, setState, onOutbound }: SchemesScreenProp
       buildSchemesScrub(state.profile, language, {
         occupation: occupation || undefined,
         taxRegime,
+        ageBand,
+        incomeBand,
         query: query.trim() || undefined,
       }),
-    [state.profile, language, occupation, taxRegime, query],
+    [state.profile, language, occupation, taxRegime, ageBand, incomeBand, query],
   );
 
   const search = async () => {
@@ -56,6 +61,8 @@ export function SchemesScreen({ state, setState, onOutbound }: SchemesScreenProp
     const scrub = buildSchemesScrub(state.profile, language, {
       occupation: occupation || undefined,
       taxRegime,
+      ageBand,
+      incomeBand,
       query: query.trim() || undefined,
     });
     onOutbound({
@@ -92,6 +99,13 @@ export function SchemesScreen({ state, setState, onOutbound }: SchemesScreenProp
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
         <section className="space-y-4 rounded-2xl bg-white p-5 shadow-card" aria-label="Scheme preferences">
+          <div className="space-y-3">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wide text-ink/45">Age band</span>
+              <div className="mt-1.5 flex flex-wrap gap-2">{(['18-24','25-34','35-44','45-59','60+'] as const).map((age) => <button key={age} type="button" onClick={() => setAgeBand(age)} className={`rounded-full px-3 py-1.5 text-xs font-semibold ${ageBand===age?'bg-ink text-white':'border border-ink/15 bg-white text-ink'}`}>{age}</button>)}</div>
+            </div>
+            <label className="block text-sm"><span className="font-medium text-ink">Income tier</span><select value={incomeBand} onChange={(e) => setIncomeBand(e.target.value as typeof incomeBand)} className="mt-1.5 w-full rounded-xl border border-ink/15 bg-white px-3 py-2 text-sm"><option value="under-25k">Under ₹25k/month</option><option value="25k-50k">₹25k–₹50k/month</option><option value="50k-1l">₹50k–₹1L/month</option><option value="1l-2l">₹1L–₹2L/month</option><option value="2l-plus">Above ₹2L/month</option></select></label>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             <label className="block text-sm">
               <span className="font-medium text-ink">Work situation</span>
@@ -257,6 +271,13 @@ export function SchemesScreen({ state, setState, onOutbound }: SchemesScreenProp
                       </ul>
                     </div>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenTimeTravel?.()}
+                    className="mr-3 mt-4 inline-flex rounded-lg border border-mint/40 bg-mint/10 px-3 py-1.5 text-xs font-bold text-mint"
+                  >
+                    Plug 7.5% Rate into Sim
+                  </button>
                   <a
                     href={item.source.url}
                     target="_blank"

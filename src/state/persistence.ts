@@ -10,7 +10,13 @@ export function loadState(): LocalAppState | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<LocalAppState>;
     if (parsed.schemaVersion !== 1) return null;
-    return { ...defaultState, ...parsed, profile: { ...defaultState.profile, ...parsed.profile }, settings: { ...defaultState.settings, ...parsed.settings } };
+    return {
+      ...defaultState,
+      ...parsed,
+      profile: { ...defaultState.profile, ...parsed.profile },
+      settings: { ...defaultState.settings, ...parsed.settings },
+      simLog: Array.isArray(parsed.simLog) ? parsed.simLog.slice(0, 90) : [],
+    };
   } catch {
     return null;
   }

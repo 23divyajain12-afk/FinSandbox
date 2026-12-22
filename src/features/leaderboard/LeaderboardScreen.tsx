@@ -146,6 +146,7 @@ export function LeaderboardScreen({ state, setState }: LeaderboardScreenProps) {
                 className="mt-1.5 w-full rounded-xl border border-ink/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-mint focus:ring-2 focus:ring-mint/25"
               />
             </label>
+            <button type="button" onClick={() => { const names=['CalmTiger','MintFox','SteadyPanda','QuietLotus','BrightOwl']; const name=names[Math.floor(Math.random()*names.length)]; setState((s)=>({...s, anonHandle:`${name}_${Math.floor(100+Math.random()*900)}`})); }} className="mt-2 w-full rounded-lg border border-mint/40 bg-mint/10 px-3 py-2 text-xs font-bold text-mint">Reroll Handle</button>
             <p className="mt-2 text-xs leading-relaxed text-ink/55">
               3–20 characters, starts with a letter. Saved on this device and reused when you submit a sim score. Do not use
               your real name, phone number or email.

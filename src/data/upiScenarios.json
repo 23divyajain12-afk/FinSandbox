@@ -4,6 +4,16 @@
     "kind": "upi-scam",
     "prompt": "You are selling a phone online. A buyer says they have sent the money and asks you to approve a UPI collect request to ‘receive’ ₹5,000.",
     "amountPaise": 500000,
+    "channel": "BX-QUICKPAY",
+    "messageLines": [
+      "Buyer says ₹5,000 is ready to transfer.",
+      "Tap approve a UPI collect request to receive the payment.",
+      "Enter your UPI PIN to confirm."
+    ],
+    "clues": [
+      { "id": "collect-request", "label": "approve a UPI collect request", "hint": "A collect request asks you to pay. Approving it can send money out of your account." },
+      { "id": "pin-request", "label": "Enter your UPI PIN", "hint": "Never enter a UPI PIN to receive money. Check incoming payments in your own app." }
+    ],
     "options": [
       { "id": "approve", "label": "Approve the request — they said they sent money", "safe": false, "explanation": "Approving a collect request can move money OUT of your account. To receive money you only need to share your UPI ID or QR — never approve a request or enter a PIN." },
       { "id": "decline", "label": "Decline, and check your own app balance", "safe": true, "explanation": "Correct. Incoming money shows up in your own app without you approving anything. A collect request is a payment request — approving it sends your money." },
@@ -15,6 +25,16 @@
     "kind": "upi-scam",
     "prompt": "A ‘customer care’ agent says your refund of ₹2,499 is stuck. They send a QR code and ask you to scan it and enter your UPI PIN to ‘receive’ the refund.",
     "amountPaise": 249900,
+    "channel": "AD-REFUNDHELP",
+    "messageLines": [
+      "Your ₹2,499 refund is pending verification.",
+      "Scan the refund QR code to receive your money.",
+      "Enter your UPI PIN to release the refund."
+    ],
+    "clues": [
+      { "id": "refund-qr", "label": "Scan the refund QR code", "hint": "A payment QR may prepare a payment to someone else; it does not collect a refund." },
+      { "id": "refund-pin", "label": "Enter your UPI PIN", "hint": "A refund does not require your UPI PIN. Verify it directly in the official app." }
+    ],
     "options": [
       { "id": "scan-pin", "label": "Scan the QR and enter your PIN", "safe": false, "explanation": "Scanning a QR and entering your PIN sends money to the other person. Refunds never need your PIN." },
       { "id": "scan-no-pin", "label": "Scan it but do not enter the PIN", "safe": false, "explanation": "Scanning a payment QR can pre-fill a payment to a stranger. Close it and verify the refund in the app you ordered from." },
@@ -26,6 +46,16 @@
     "kind": "upi-scam",
     "prompt": "A buyer on a resale app says the payment failed and asks you to install a ‘screen-sharing’ app so they can help you ‘complete the UPI verification’.",
     "amountPaise": 800000,
+    "channel": "VK-SELLERCARE",
+    "messageLines": [
+      "Your payment verification did not finish.",
+      "Install this screen-sharing app for remote help.",
+      "Share your screen during UPI verification."
+    ],
+    "clues": [
+      { "id": "remote-app", "label": "Install this screen-sharing app", "hint": "Remote-access apps can expose your screen, payment details, and one-time codes." },
+      { "id": "share-screen", "label": "Share your screen during UPI verification", "hint": "Do not share your screen or codes with a buyer or caller while making a payment." }
+    ],
     "options": [
       { "id": "install", "label": "Install the app and share your screen", "safe": false, "explanation": "Screen-sharing lets a stranger watch your OTPs, PIN and account details. Never share your screen during a payment." },
       { "id": "decline-report", "label": "Decline, stop replying and report the buyer in the app", "safe": true, "explanation": "Correct. Genuine buyers pay through the app. Any request to install a remote-access app is a red flag." },

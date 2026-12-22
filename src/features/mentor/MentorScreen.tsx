@@ -40,6 +40,7 @@ export function MentorScreen({ state, setState, score, draft, setDraft, onOutbou
   const [listening, setListening] = useState(false);
   const [interim, setInterim] = useState('');
   const [voiceError, setVoiceError] = useState('');
+  const [textFallback, setTextFallback] = useState(false);
   const sessionRef = useRef<VoiceSession | null>(null);
   const speechSupported = useMemo(() => canUseSpeechRecognition(), []);
   const synthesisSupported = useMemo(() => canUseSpeechSynthesis(), []);
@@ -144,18 +145,12 @@ export function MentorScreen({ state, setState, score, draft, setDraft, onOutbou
       <div className="grid gap-5 lg:grid-cols-2">
         <section className="rounded-2xl bg-white p-5 shadow-card" aria-label="Ask the mentor">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label className="flex items-center gap-2 text-sm font-medium text-ink">
-              Language
-              <select
-                value={language}
-                onChange={(e) => setLanguage(e.target.value as Language)}
-                className="rounded-lg border border-ink/15 bg-white px-2.5 py-1.5 text-sm outline-none focus:border-mint focus:ring-2 focus:ring-mint/30"
-              >
-                {LANGUAGE_OPTIONS.map((opt) => (
-                  <option key={opt.code} value={opt.code}>{opt.label}</option>
-                ))}
-              </select>
-            </label>
+            <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-ink">
+              <span>Language</span>
+              {LANGUAGE_OPTIONS.map((opt) => (
+                <button key={opt.code} type="button" onClick={() => setLanguage(opt.code)} className={`rounded-full px-3 py-1.5 text-xs font-bold ${language === opt.code ? 'bg-ink text-white' : 'border border-ink/15 bg-white text-ink'}`}>{opt.code === 'en-IN' ? 'EN' : opt.code === 'hi-IN' ? 'हिन्दी' : opt.code === 'mr-IN' ? 'मराठी' : 'தமிழ்'}</button>
+              ))}
+            </div>
             <label className="flex items-center gap-2 text-xs text-ink/65">
               <input
                 type="checkbox"
@@ -168,7 +163,8 @@ export function MentorScreen({ state, setState, score, draft, setDraft, onOutbou
             </label>
           </div>
 
-          <label className="mt-4 block">
+          <button type="button" onClick={() => setTextFallback((v) => !v)} className="mt-4 rounded-lg border border-ink/15 px-3 py-1.5 text-xs font-semibold text-ink">{textFallback ? 'Hide text fallback' : 'Use text fallback'}</button>
+          {(textFallback || !speechSupported) && <label className="mt-3 block">
             <span className="text-sm font-medium text-ink">Your question</span>
             <textarea
               value={listening && interim ? `${draft}${draft ? ' ' : ''}${interim}` : draft}
@@ -178,7 +174,7 @@ export function MentorScreen({ state, setState, score, draft, setDraft, onOutbou
               placeholder="e.g. Why does inflation matter for my savings?"
               className="mt-1.5 w-full resize-y rounded-xl border border-ink/15 bg-sand/50 px-3.5 py-3 text-[15px] leading-relaxed outline-none focus:border-mint focus:bg-white focus:ring-2 focus:ring-mint/25"
             />
-          </label>
+          </label>}
           <div className="mt-1 flex items-center justify-between text-xs text-ink/50">
             <span>{listening ? 'Listening… speak now.' : speechSupported ? 'Voice or text — your choice.' : 'Voice input is not supported in this browser. Type instead.'}</span>
             <span>{draft.length}/500</span>
@@ -310,13 +306,22 @@ export function MentorScreen({ state, setState, score, draft, setDraft, onOutbou
                   </button>
                 )}
                 {synthesisSupported && (
-                  <button
-                    type="button"
-                    onClick={() => speak(`${response.answer} ${response.keyPoints.join('. ')}`, language)}
-                    className="rounded-xl border border-ink/15 bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:bg-sand"
-                  >
-                    🔊 Read aloud
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => speak(`${response.answer} ${response.keyPoints.join('. ')}`, language)}
+                      className="rounded-xl border border-ink/15 bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:bg-sand"
+                    >
+                      🔊 Play reply
+                    </button>
+                    <button
+                      type="button"
+                      onClick={stopSpeaking}
+                      className="rounded-xl border border-signal/30 bg-signal/10 px-4 py-2 text-sm font-semibold text-ink transition hover:bg-signal/20"
+                    >
+                      ■ Stop
+                    </button>
+                  </>
                 )}
               </div>
             </div>

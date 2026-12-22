@@ -229,9 +229,11 @@ Engine signatures (pure):
 
 ## Build status
 
-- [x] Phase 0: scaffold started
-- [ ] Phase 1: engine
-- [ ] Phase 2: backend + privacy
-- [ ] Phase 3: Stitch design/UI
-- [ ] Phase 4A-C: feature integration
-- [ ] Phase 5: hardening
+- [x] Phase 0: scaffold and Express/Vite app
+- [x] Phase 1: deterministic engines and engine tests
+- [x] Phase 2: backend, privacy, SQLite leaderboard and scenario bank/API
+- [x] Phase 3: Stitch design system assets and screen references present
+- [x] Phase 4A: Time-Travel levers, chart overlay and snapshot rewind
+- [x] Phase 4B: Micro-Sim clue/X-Ray interactions, live crash ticker and leaderboard reroll
+- [x] Phase 4C: vernacular Mentor, persona Schemes, nudges toast and Privacy Inspector controls
+- [ ] Phase 5: full browser/a11y verification, test suite and production build

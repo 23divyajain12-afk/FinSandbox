@@ -1,0 +1,243 @@
+{
+  "upi": [
+    {
+      "id": "bank-kyc-sms",
+      "kind": "upi-scam",
+      "prompt": "An SMS claims your bank KYC has expired and your account will be frozen within 24 hours. The link then asks you to approve a ₹1 ‘verification’ collect request.",
+      "amountPaise": 100,
+      "channel": "BX-KYCBNK",
+      "messageLines": [
+        "Dear Customer, your KYC documents have EXPIRED.",
+        "Account will FREEZE within 24 hours.",
+        "Update now: kyc-update.bnk-pay.in",
+        "Collect request of ₹1.00 from ‘BANK_KYC_VERIFICATION’ is waiting for your approval."
+      ],
+      "clues": [
+        {
+          "id": "c-sender",
+          "label": "BX-KYCBNK",
+          "hint": "Real bank alerts come from the registered 6-character sender ID your bank uses (usually its own name). ‘BNK’ mash-ups are a classic fake."
+        },
+        {
+          "id": "c-deadline",
+          "label": "within 24 hours",
+          "hint": "Manufactured urgency. Banks never freeze accounts by SMS countdown — status updates appear inside the official app or by post."
+        },
+        {
+          "id": "c-link",
+          "label": "kyc-update.bnk-pay.in",
+          "hint": "This is not your bank’s domain. Look-alike domains are built to pass a tired glance, not a careful one."
+        },
+        {
+          "id": "c-rupee",
+          "label": "Collect request of ₹1.00",
+          "hint": "Approving ANY collect request moves money OUT of your account. Genuine KYC updates never need a UPI approval or PIN."
+        }
+      ],
+      "options": [
+        {
+          "id": "approve",
+          "label": "Approve the ₹1 request to unfreeze the account",
+          "safe": false,
+          "explanation": "Approving a collect request pays a stranger. The ‘₹1 verification’ is the trap — any card or OTP details entered afterwards are the second act."
+        },
+        {
+          "id": "block-verify",
+          "label": "Block the sender and check KYC status in your bank’s official app",
+          "safe": true,
+          "explanation": "Correct. KYC status lives inside your official banking app or branch visit. No bank asks you to approve payments, share PINs or OTPs for KYC."
+        },
+        {
+          "id": "call",
+          "label": "Call the number in the SMS to ask if it is genuine",
+          "safe": false,
+          "explanation": "The number in the SMS rings the scammer. Only use the helpline printed on your card or inside the official app."
+        }
+      ]
+    },
+    {
+      "id": "courier-fee-sms",
+      "kind": "upi-scam",
+      "prompt": "An SMS says your parcel is held at the courier hub and you must pay a ₹49 ‘customs clearance fee’ through a UPI collect request before it can be delivered.",
+      "amountPaise": 4900,
+      "channel": "AD-DARTDEL",
+      "messageLines": [
+        "Parcel AWB 4471208 is ON HOLD at our sorting hub.",
+        "Customs clearance fee Rs.49 payable immediately.",
+        "Approve collect request from ‘DART_DELIVERY_FEE’ to release parcel.",
+        "Track: dart-del-track.in"
+      ],
+      "clues": [
+        {
+          "id": "c-header",
+          "label": "AD-DARTDEL",
+          "hint": "Headers starting with ‘AD-’ are bulk marketing routes. Courier notices for a held parcel do not arrive on ad SMS routes."
+        },
+        {
+          "id": "c-small-fee",
+          "label": "Rs.49",
+          "hint": "A small fee feels harmless — that is the point. The same trick scales to ₹49,000 as ‘customs duty’ on an imported phone."
+        },
+        {
+          "id": "c-collect",
+          "label": "Approve collect request",
+          "hint": "Couriers never collect fees via UPI collect requests. Fees, if real, appear on the official tracking page or are paid at delivery."
+        },
+        {
+          "id": "c-hold",
+          "label": "is ON HOLD",
+          "hint": "Pressure words (HOLD, IMMEDIATELY, FINAL NOTICE) are there to stop you from checking the real tracking page first."
+        }
+      ],
+      "options": [
+        {
+          "id": "approve",
+          "label": "Approve the ₹49 request — it is a small amount",
+          "safe": false,
+          "explanation": "The amount is small, the approval is the win: the scammer now has a confirmed channel to your UPI and can send larger requests."
+        },
+        {
+          "id": "official-track",
+          "label": "Ignore the SMS and check the AWB number on the courier’s official website",
+          "safe": true,
+          "explanation": "Correct. Real parcel holds show up on the official tracking page. Never pay ‘release fees’ from an SMS link or collect request."
+        },
+        {
+          "id": "pay-dispute",
+          "label": "Approve it now and dispute the charge later if the parcel never comes",
+          "safe": false,
+          "explanation": "Collect-request payments are instant and hard to reverse. ‘Dispute later’ almost never works with pushed UPI payments."
+        }
+      ]
+    }
+  ],
+  "finePrint": [
+    {
+      "id": "gym-membership",
+      "kind": "fine-print",
+      "title": "Gym ‘No-Cost Annual Membership’",
+      "headlineCostPaise": 1200000,
+      "clauses": [
+        {
+          "id": "g1",
+          "text": "₹12,000 per year — ‘no extra charges, no hidden fees’",
+          "trap": {
+            "kind": "fee",
+            "note": "A mandatory ‘locker & maintenance fee’ of ₹1,200/year is added at billing.",
+            "costPaise": 120000
+          }
+        },
+        {
+          "id": "g2",
+          "text": "Freeze your membership any time you travel",
+          "trap": {
+            "kind": "limit",
+            "note": "Freeze is capped at 30 days per year, with 15 days’ advance notice — a ‘freeze’ that cannot cover a real trip.",
+            "costPaise": 0
+          }
+        },
+        {
+          "id": "g3",
+          "text": "Cancel any time from the app",
+          "trap": {
+            "kind": "renewal",
+            "note": "Auto-renews 15 days before year-end, but cancellation needs 30 days’ notice — the windows never line up.",
+            "costPaise": 0
+          }
+        },
+        {
+          "id": "g4",
+          "text": "Personal training session included with every annual plan",
+          "trap": {
+            "kind": "limit",
+            "note": "‘Included’ means one 20-minute orientation. After that, sessions are ₹800 each.",
+            "costPaise": 0
+          }
+        }
+      ],
+      "question": "What is the true 1-year cost if you keep the membership?",
+      "options": [
+        {
+          "id": "flat",
+          "label": "₹12,000 flat — it says no extra charges",
+          "correct": false,
+          "explanation": "The sticker is ₹12,000, but the mandatory locker & maintenance fee makes it ₹13,200."
+        },
+        {
+          "id": "with-fee",
+          "label": "₹13,200 including the add-on fee — and set a reminder before the renewal window",
+          "correct": true,
+          "explanation": "Correct. True cost = sticker + mandatory fees, and the auto-renewal trap needs a calendar reminder before the 30-day notice window."
+        },
+        {
+          "id": "anytime",
+          "label": "It does not matter — I can cancel any time from the app",
+          "correct": false,
+          "explanation": "The renewal needs 30 days’ notice but fires 15 days before year-end. ‘Cancel any time’ and the notice window are deliberately misaligned."
+        }
+      ],
+      "trap": "Headline price vs mandatory add-ons"
+    },
+    {
+      "id": "no-cost-emi",
+      "kind": "fine-print",
+      "title": "‘No-Cost EMI’ phone checkout",
+      "headlineCostPaise": 2400000,
+      "clauses": [
+        {
+          "id": "e1",
+          "text": "₹24,000 phone as ₹2,000 × 12 months — ‘zero interest’",
+          "trap": {
+            "kind": "fee",
+            "note": "Interest (~₹1,600) is charged upfront as a ‘processing fee’ and then ‘discounted’ — you pay it either way.",
+            "costPaise": 160000
+          }
+        },
+        {
+          "id": "e2",
+          "text": "₹0 down payment today",
+          "trap": {
+            "kind": "limit",
+            "note": "The first EMI is auto-debited within 3 days, not next month — plan your balance accordingly.",
+            "costPaise": 0
+          }
+        },
+        {
+          "id": "e3",
+          "text": "Free cancellation within 7 days",
+          "trap": {
+            "kind": "fee",
+            "note": "Cancellation requires couriering the phone back at your cost plus a ₹500 ‘restocking fee’.",
+            "costPaise": 50000
+          }
+        },
+        {
+          "id": "e4",
+          "text": "GST invoice provided for every order"
+        }
+      ],
+      "question": "What should you compare before tapping Pay?",
+      "options": [
+        {
+          "id": "monthly",
+          "label": "Only whether ₹2,000 per month fits my budget",
+          "correct": false,
+          "explanation": "The monthly number hides the loaded fee. ₹2,000 × 12 plus the ‘processing fee’ costs more than the cash price."
+        },
+        {
+          "id": "total",
+          "label": "Total of all 12 EMIs plus the processing fee vs the ₹24,000 cash price",
+          "correct": true,
+          "explanation": "Correct. ‘No-cost’ EMI total = ₹24,000 + fees. If the total exceeds the cash price, the interest was never zero — just renamed."
+        },
+        {
+          "id": "discount",
+          "label": "The MRP discount percentage shown on the product page",
+          "correct": false,
+          "explanation": "A discount on MRP says nothing about the EMI loading. Only the all-EMIs-plus-fees total vs cash price does."
+        }
+      ],
+      "trap": "Zero interest, non-zero cost"
+    }
+  ]
+}

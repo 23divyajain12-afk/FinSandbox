@@ -10,9 +10,10 @@ interface PrivacyInspectorDrawerProps {
   score: WealthScoreResult;
   mentorDraft: string;
   lastOutbound: OutboundPreview | null;
+  onClearLog: () => void;
 }
 
-export function PrivacyInspectorDrawer({ open, onClose, state, score, mentorDraft, lastOutbound }: PrivacyInspectorDrawerProps) {
+export function PrivacyInspectorDrawer({ open, onClose, state, score, mentorDraft, lastOutbound, onClearLog }: PrivacyInspectorDrawerProps) {
   const rawState = useMemo(
     () =>
       JSON.stringify(
@@ -62,12 +63,17 @@ export function PrivacyInspectorDrawer({ open, onClose, state, score, mentorDraf
       subtitle="Raw local state vs. the exact scrubbed JSON that can leave your device"
     >
       <div className="space-y-5">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/50">Live privacy comparison</p>
+          <button type="button" onClick={onClearLog} className="rounded-full border border-ink/15 bg-white px-3 py-1.5 text-xs font-semibold text-ink">Clear Log</button>
+        </div>
         <div className="rounded-xl border border-mint/30 bg-mint/10 px-4 py-3 text-xs leading-relaxed text-ink">
           <span className="font-semibold">Nothing here is sent by this panel.</span> The left/upper block is what stays in
           this browser’s localStorage. The lower block is built by the allowlist scrubber. Opening this drawer makes no
           network request.
         </div>
 
+        <div className="grid gap-4 lg:grid-cols-2">
         <section aria-label="Raw local state">
           <div className="mb-1.5 flex items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-ink">On this device (raw)</h3>
@@ -100,6 +106,7 @@ export function PrivacyInspectorDrawer({ open, onClose, state, score, mentorDraf
 {JSON.stringify({ endpoint: outbound.label, body: outbound.payload }, null, 2)}
           </pre>
         </section>
+        </div>
 
         <section aria-label="Scrub report" className="rounded-xl border border-ink/10 bg-white p-4 shadow-card">
           <h3 className="text-sm font-bold text-ink">Scrub report</h3>

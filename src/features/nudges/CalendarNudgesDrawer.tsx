@@ -22,9 +22,10 @@ interface CalendarNudgesDrawerProps {
   state: LocalAppState;
   setState: Dispatch<SetStateAction<LocalAppState>>;
   onOpen: (target: AppMode | 'privacy') => void;
+  onToast: (toast: { title: string; target: AppMode | 'privacy'; cta: string }) => void;
 }
 
-export function CalendarNudgesDrawer({ open, onClose, state, setState, onOpen }: CalendarNudgesDrawerProps) {
+export function CalendarNudgesDrawer({ open, onClose, state, setState, onOpen, onToast }: CalendarNudgesDrawerProps) {
   const doneCount = NUDGES.filter((n) => state.nudgesDone[n.id]).length;
 
   const toggle = (id: string) => {
@@ -34,6 +35,11 @@ export function CalendarNudgesDrawer({ open, onClose, state, setState, onOpen }:
   return (
     <Drawer open={open} onClose={onClose} title="Calendar Demo Nudges" subtitle="A practice month of gentle money reminders">
       <div className="space-y-4">
+        <div className="grid grid-cols-3 gap-2">
+          <button type="button" onClick={() => onToast({ title: 'Salary credited — test your monthly SIP', target: 'time-travel', cta: 'Plan SIP' })} className="rounded-xl border border-mint/30 bg-mint/10 px-2 py-3 text-xs font-bold text-ink">Salary Day</button>
+          <button type="button" onClick={() => onToast({ title: 'Diwali EMI Sale — inspect the true 1-year cost', target: 'micro-sims', cta: 'Inspect offer' })} className="rounded-xl border border-signal/30 bg-signal/10 px-2 py-3 text-xs font-bold text-ink">Diwali EMI Sale</button>
+          <button type="button" onClick={() => onToast({ title: 'Tax season — compare schemes and tax benefits', target: 'schemes', cta: 'Find benefits' })} className="rounded-xl border border-ink/15 bg-white px-2 py-3 text-xs font-bold text-ink">Tax Season</button>
+        </div>
         <div className="rounded-xl border border-ink/10 bg-white p-4 shadow-card">
           <div className="flex items-center justify-between gap-3 text-sm">
             <span className="font-semibold text-ink">Demo month progress</span>
