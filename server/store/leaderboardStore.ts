@@ -1,45 +1,7 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type { ChallengeId, LeaderboardEntry, LeaderboardListResponse, LeaderboardSubmitResponse, RankedLeaderboardEntry } from '../../shared/types.js';
-import { env } from '../env.js';
+import { getDb } from '../db/connection.js';
 
 type StoredEntry = LeaderboardEntry & { createdAt: string };
-type StoreShape = { entries: StoredEntry[] };
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const STORE_PATH = env.LEADERBOARD_STORE_PATH || path.resolve(__dirname, '../data/leaderboard.json');
-
-let writeQueue: Promise<unknown> = Promise.resolve();
-
-async function ensureStore(): Promise<void> {
-  await fs.mkdir(path.dirname(STORE_PATH), { recursive: true });
-  try {
-    await fs.access(STORE_PATH);
-  } catch {
-    const initial: StoreShape = { entries: [] };
-    await fs.writeFile(STORE_PATH, JSON.stringify(initial, null, 2), 'utf8');
-  }
-}
-
-async function readStore(): Promise<StoreShape> {
-  await ensureStore();
-  const raw = await fs.readFile(STORE_PATH, 'utf8');
-  try {
-    const parsed = JSON.parse(raw) as StoreShape;
-    if (!parsed || !Array.isArray(parsed.entries)) return { entries: [] };
-    return parsed;
-  } catch {
-    return { entries: [] };
-  }
-}
-
-async function writeStore(store: StoreShape): Promise<void> {
-  await ensureStore();
-  const tmp = `${STORE_PATH}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(store, null, 2), 'utf8');
-  await fs.rename(tmp, STORE_PATH);
-}
 
 function rank(entries: StoredEntry[], challengeId: ChallengeId): RankedLeaderboardEntry[] {
   return entries
@@ -48,30 +10,60 @@ function rank(entries: StoredEntry[], challengeId: ChallengeId): RankedLeaderboa
     .map((e, i) => ({ anon_handle: e.anon_handle, challenge_id: e.challenge_id, sim_score: e.sim_score, rank: i + 1 }));
 }
 
-export async function listLeaderboard(challengeId: ChallengeId, limit: number): Promise<LeaderboardListResponse> {
-  const store = await readStore();
-  const ranked = rank(store.entries, challengeId);
-  return { challenge_id: challengeId, entries: ranked.slice(0, limit), total: ranked.length };
+export function listLeaderboard(challengeId: ChallengeId, limit: number): LeaderboardListResponse {
+  const db = getDb();
+  const rows = db
+    .prepare(
+      `SELECT anon_handle, challenge_id, sim_score, created_at AS createdAt
+       FROM leaderboard_entries
+       WHERE challenge_id = ?
+       ORDER BY sim_score DESC, created_at ASC
+       LIMIT ?`
+    )
+    .all(challengeId, limit) as StoredEntry[];
+
+  const ranked = rank(rows, challengeId);
+  const totalRow = db
+    .prepare(`SELECT COUNT(*) AS total FROM leaderboard_entries WHERE challenge_id = ?`)
+    .get(challengeId) as { total: number };
+
+  return { challenge_id: challengeId, entries: ranked.slice(0, limit), total: totalRow.total };
 }
 
-export async function submitScore(entry: LeaderboardEntry): Promise<LeaderboardSubmitResponse> {
-  const result = writeQueue.then(async () => {
-    const store = await readStore();
-    const stored: StoredEntry = { ...entry, createdAt: new Date().toISOString() };
-    store.entries.push(stored);
-    // keep file bounded
-    if (store.entries.length > 2000) store.entries = store.entries.slice(-2000);
-    await writeStore(store);
-    // Rank by score desc, then earlier submission first. Track the inserted
-    // entry by object identity so duplicate handles/scores still rank correctly.
-    const ranked = store.entries
-      .map((e, index) => ({ e, index }))
-      .filter(({ e }) => e.challenge_id === entry.challenge_id)
-      .sort((a, b) => b.e.sim_score - a.e.sim_score || a.e.createdAt.localeCompare(b.e.createdAt) || a.index - b.index);
-    const position = ranked.findIndex(({ e }) => e === stored);
-    return { entry, rank: position >= 0 ? position + 1 : ranked.length + 1 };
-  });
-  // keep queue alive even on failure
-  writeQueue = result.then(() => undefined, () => undefined);
-  return result;
+export function submitScore(entry: LeaderboardEntry): LeaderboardSubmitResponse {
+  const db = getDb();
+  const createdAt = new Date().toISOString();
+
+  const insert = db.prepare(
+    `INSERT INTO leaderboard_entries (anon_handle, challenge_id, sim_score, created_at)
+     VALUES (?, ?, ?, ?)`
+  );
+  const result = insert.run(entry.anon_handle, entry.challenge_id, entry.sim_score, createdAt);
+  const insertedId = result.lastInsertRowid as number;
+
+  // Rank = number of entries for this challenge that sort ahead of the inserted one, + 1.
+  // Ahead = higher score, or same score but earlier submission (created_at).
+  const rankRow = db
+    .prepare(
+      `SELECT COUNT(*) + 1 AS rank FROM leaderboard_entries
+       WHERE challenge_id = ? AND id != ?
+         AND (sim_score > ? OR (sim_score = ? AND created_at < ?))`
+    )
+    .get(entry.challenge_id, insertedId, entry.sim_score, entry.sim_score, createdAt) as { rank: number };
+
+  const stored: StoredEntry = { ...entry, createdAt };
+  return { entry: stored, rank: rankRow.rank };
+}
+
+export function listAllLeaderboard(): StoredEntry[] {
+  const db = getDb();
+  return db
+    .prepare(`SELECT anon_handle, challenge_id, sim_score, created_at AS createdAt FROM leaderboard_entries ORDER BY created_at DESC`)
+    .all() as StoredEntry[];
+}
+
+export function clearLeaderboard(): void {
+  const db = getDb();
+  const deleteAll = db.prepare(`DELETE FROM leaderboard_entries`);
+  deleteAll.run();
 }

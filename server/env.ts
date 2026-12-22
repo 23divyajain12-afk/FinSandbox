@@ -13,5 +13,5 @@ export const env = {
   GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',
   GEMINI_MODEL: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
   AI_PROVIDER: (process.env.AI_PROVIDER || 'gemini') as 'gemini' | 'offline',
-  LEADERBOARD_STORE_PATH: process.env.LEADERBOARD_STORE_PATH || '',
+  DATABASE_PATH: process.env.DATABASE_PATH || '',
 };

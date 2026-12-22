@@ -7,7 +7,7 @@ import type { AddressInfo } from 'node:net';
 
 let server: http.Server;
 let baseUrl = '';
-let storePath = '';
+let dbPath = '';
 
 async function post(pathname: string, body: unknown): Promise<{ status: number; json: any; headers: Headers }> {
   const res = await fetch(`${baseUrl}${pathname}`, {
@@ -25,9 +25,9 @@ async function get(pathname: string): Promise<{ status: number; json: any }> {
 }
 
 beforeAll(async () => {
-  storePath = path.join(os.tmpdir(), `finance-sandbox-leaderboard-${process.pid}-${Date.now()}.json`);
-  await fs.rm(storePath, { force: true });
-  process.env.LEADERBOARD_STORE_PATH = storePath;
+  dbPath = path.join(os.tmpdir(), `finance-sandbox-${process.pid}-${Date.now()}.db`);
+  await fs.rm(dbPath, { force: true });
+  process.env.DATABASE_PATH = dbPath;
   process.env.AI_PROVIDER = 'offline';
   vi.resetModules();
   const { createApp } = await import('../../server/app');
@@ -40,8 +40,16 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await new Promise<void>((resolve, reject) => server.close((err) => (err ? reject(err) : resolve())));
-  await fs.rm(storePath, { force: true });
-  await fs.rm(`${storePath}.tmp`, { force: true });
+  // Release the SQLite connection so the temp .db file can be removed.
+  try {
+    const { closeDb } = await import('../../server/db/connection.js');
+    closeDb();
+  } catch {
+    // best-effort
+  }
+  await fs.rm(dbPath, { force: true });
+  await fs.rm(`${dbPath}-wal`, { force: true });
+  await fs.rm(`${dbPath}-shm`, { force: true });
 });
 
 describe('GET /api/health', () => {

@@ -6,7 +6,7 @@ Mobile-first Indian (₹) personal finance literacy prototype using interactive 
 
 - **Frontend:** React + TypeScript + Vite + Tailwind CSS + Recharts.
 - **Backend:** Minimal Node.js + Express proxy in `server/` using `@google/genai` SDK. `GEMINI_API_KEY` from `.env` only. No Ollama.
-- **Storage:** Browser `localStorage` + static JSON fallbacks. No external DB. Leaderboard scores persist in a small server JSON file (`server/data/leaderboard.json`).
+- **Storage:** Browser `localStorage` + SQLite file (`server/data/finance-sandbox.db` by default, `DATABASE_PATH` env override). No external DB server — SQLite is a single local file with ACID transactions. Leaderboard scores persist in the SQLite `leaderboard_entries` table.
 - **Math boundary:** EMI, SIP, inflation/projection, crash outcomes, micro-sim scoring, and WealthScore are pure TypeScript in `src/engine/`. No LLM, no network, no randomness in scoring (daily scenarios seeded by local date key), no wall-clock reads inside engine functions.
 - **AI boundary:** Gemini is used only for mentor explanation and scheme/tax discovery. Gemini never computes money outcomes.
 - **Privacy:** client-side allowlist + PII scrubber before any AI/leaderboard call; server re-scrubs/validates as defence in depth. Privacy Inspector shows raw local state vs exact scrubbed outbound JSON.
@@ -194,7 +194,7 @@ Engine signatures (pure):
 - Errors return `ApiErrorBody`; never echo submitted values. Log no bodies/IPs/PII.
 - Mentor: Gemini `generateContent` with `responseMimeType: "application/json"` + `responseSchema`; no tools.
 - Schemes: Gemini with `tools: [{ googleSearch: {} }]`; read `groundingMetadata.groundingChunks`; require each source URL to be grounded and on official allowlist; drop ungrounded items; fallback if none remain.
-- Leaderboard: handle regex `^[A-Za-z][A-Za-z0-9_]{2,19}$` + PII pattern rejection; score integer 0..100; rank by score desc then earlier submission; list cap 50; atomic JSON write queue.
+- Leaderboard: handle regex `^[A-Za-z][A-Za-z0-9_]{2,19}$` + PII pattern rejection; score integer 0..100; rank by score desc then earlier submission; list cap 50; SQLite transaction (bounded to 2000 most recent entries).
 - Rate limits (in-memory): AI routes and leaderboard submit per IP.
 
 ## Phased build plan

@@ -8,6 +8,12 @@ node_modules/
 dist/
 dist-server/
 
+# database (file-based SQLite, gitignored)
+*.db
+*.db-wal
+*.db-shm
+server/data/*.db
+
 # logs
 *.log
 
