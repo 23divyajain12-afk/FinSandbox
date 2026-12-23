@@ -5,6 +5,7 @@ import { localDayKey } from '@/lib/dates';
 import { formatINR } from '@/lib/formatINR';
 import { requestScenario } from '@/ai/apiClient';
 import { ScoreSubmit } from '@/features/leaderboard/ScoreSubmit';
+import { PageHero } from '@/components/ui/PageHero';
 import type { OutboundPreview } from '@/ai/buildRequests';
 import upiRaw from '@/data/upiScenarios.json';
 import fineRaw from '@/data/finePrintCases.json';
@@ -69,8 +70,19 @@ export function MicroSimsScreen({ state, setState, onOutbound }: Props) {
   };
 
   return <div className="space-y-5">
-    <header><p className="text-xs font-bold uppercase tracking-[0.18em] text-mint">Daily 60-Second Micro-Sims</p><h1 className="mt-1 text-3xl font-bold tracking-tight text-ink">Spot the trap before the money moves.</h1></header>
-    <div className="flex gap-2">{([['upi-scam','UPI Scam','📲'],['fine-print','Fine-Print X-Ray','🔎']] as const).map(([id,label,icon]) => <button key={id} type="button" onClick={()=>{setTab(id);setPhase('intro');setRemaining(60)}} className={`rounded-full px-4 py-2 text-sm font-semibold ${tab===id?'bg-ink text-white':'bg-white text-ink shadow-card'}`}><span className="mr-1.5">{icon}</span>{label}</button>)}</div>
+    <PageHero
+      eyebrow="Daily 60-Second Micro-Sims"
+      title="Spot the trap before the money moves."
+      description="Quick, hands-on drills covering fake UPI collect requests and hidden loan/insurance fine print."
+      right={
+        <div className="rounded-2xl border border-white/15 bg-white/10 px-5 py-3.5 text-left backdrop-blur-md lg:text-right">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-200">Timer</p>
+          <p className={`mt-1 font-display text-3xl font-extrabold tabular-nums ${remaining <= 10 ? 'text-orange-300' : 'text-white'}`}>{remaining}s</p>
+          <p className="mt-0.5 text-xs font-medium text-white/65">{tab === 'upi-scam' ? 'UPI Scam' : 'Fine-Print X-Ray'}</p>
+        </div>
+      }
+    />
+    <div className="flex gap-2">{([['upi-scam','UPI Scam','📲'],['fine-print','Fine-Print X-Ray','🔎']] as const).map(([id,label,icon]) => <button key={id} type="button" onClick={()=>{setTab(id);setPhase('intro');setRemaining(60)}} className={`rounded-full px-4 py-2 text-sm font-semibold ${tab===id?'bg-gradient-to-r from-ink to-[#173f31] text-white shadow-md':'border border-ink/10 bg-white text-ink shadow-card hover:bg-white/90'}`}><span className="mr-1.5">{icon}</span>{label}</button>)}</div>
 
     <section className="overflow-hidden rounded-3xl bg-white shadow-card">
       <div className="flex items-center justify-between bg-ink px-5 py-4 text-white"><div><span className="block text-xs uppercase tracking-[0.16em] text-white/50">{tab==='upi-scam'?'Simulated payment screen':'Contract X-Ray'}</span><span className="mt-1 block text-sm">{tab==='upi-scam'?`Collect request · ${formatINR(upi.amountPaise)}`:`True 1-year cost · ${formatINR(trueFineCost)}`}</span></div><div className={`text-2xl font-bold tabular-nums ${remaining<=10?'text-signal':''}`}>{remaining}s</div></div>

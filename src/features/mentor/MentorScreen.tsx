@@ -4,6 +4,7 @@ import { ApiError, requestMentor } from '@/ai/apiClient';
 import { buildMentorScrub, type OutboundPreview } from '@/ai/buildRequests';
 import { LANGUAGE_OPTIONS } from '@/lib/i18n';
 import { canUseSpeechRecognition, canUseSpeechSynthesis, speak, startListening, stopSpeaking, type VoiceSession } from '@/lib/speech';
+import { PageHero } from '@/components/ui/PageHero';
 
 type AppMode = 'home' | 'time-travel' | 'micro-sims' | 'crash' | 'mentor' | 'schemes' | 'leaderboard';
 
@@ -133,14 +134,22 @@ export function MentorScreen({ state, setState, score, draft, setDraft, onOutbou
 
   return (
     <div className="space-y-5">
-      <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mint">Vernacular voice mentor</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Ask in your language. Get a plain answer.</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/65">
-          The mentor explains concepts and points you to a simulator. It never does the money math — that stays in the
-          deterministic engine. Your question is scrubbed before it leaves your device.
-        </p>
-      </header>
+      <PageHero
+        eyebrow="Vernacular Voice Mentor"
+        title="Ask in your language. Get a plain answer."
+        description="The mentor explains concepts and points you to a simulator. It never does the money math — that stays in the deterministic engine. Your question is scrubbed before it leaves your device."
+        right={
+          <div className="rounded-2xl border border-white/15 bg-white/10 px-5 py-3.5 text-left backdrop-blur-md lg:text-right">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-200">Active Language</p>
+            <p className="mt-1 font-display text-2xl font-extrabold text-white">
+              {language === 'en-IN' ? 'English' : language === 'hi-IN' ? 'हिन्दी' : language === 'mr-IN' ? 'मराठी' : 'தமிழ்'}
+            </p>
+            <p className="mt-0.5 text-xs font-medium text-white/65">
+              {redactionCount > 0 ? `${redactionCount} PII detail(s) scrubbed` : 'Privacy scrubber ready'}
+            </p>
+          </div>
+        }
+      />
 
       <div className="grid gap-5 lg:grid-cols-2">
         <section className="rounded-2xl bg-white p-5 shadow-card" aria-label="Ask the mentor">

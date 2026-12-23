@@ -2,6 +2,7 @@ import { useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import type { Language, LocalAppState, SchemesRequest, SchemesResponse, SchemeItem } from '@shared/types';
 import { ApiError, requestSchemes } from '@/ai/apiClient';
 import { buildSchemesScrub, type OutboundPreview } from '@/ai/buildRequests';
+import { PageHero } from '@/components/ui/PageHero';
 import fallbackRaw from '@shared/data/schemes.fallback.json';
 
 const FALLBACK = fallbackRaw as { version: string; disclaimer: string; items: SchemeItem[] };
@@ -88,14 +89,18 @@ export function SchemesScreen({ state, setState, onOutbound, onOpenTimeTravel }:
 
   return (
     <div className="space-y-5">
-      <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mint">Gov scheme &amp; tax hunter</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Find schemes worth checking</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/65">
-          Uses Google Search grounding when Gemini is available, with an offline fallback list. Results are starting
-          points for research — always confirm on the official source. Not tax advice.
-        </p>
-      </header>
+      <PageHero
+        eyebrow="Gov Scheme & Tax Hunter"
+        title="Find schemes worth checking"
+        description="Uses Google Search grounding when Gemini is available, with a bundled offline fallback list. Results are starting points for research — always confirm on the official source."
+        right={
+          <div className="rounded-2xl border border-white/15 bg-white/10 px-5 py-3.5 text-left backdrop-blur-md lg:text-right">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-200">Offline List</p>
+            <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-white">{FALLBACK.items.length} schemes</p>
+            <p className="mt-0.5 text-xs font-medium text-white/65">Verified {FALLBACK.version}</p>
+          </div>
+        }
+      />
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
         <section className="space-y-4 rounded-2xl bg-white p-5 shadow-card" aria-label="Scheme preferences">

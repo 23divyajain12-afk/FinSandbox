@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import type { ChallengeId, LeaderboardListResponse, LocalAppState } from '@shared/types';
 import { ApiError, getLeaderboard } from '@/ai/apiClient';
+import { PageHero } from '@/components/ui/PageHero';
 
 const CHALLENGES: { id: ChallengeId; label: string; icon: string }[] = [
   { id: 'crash-panic-v1', label: 'Crash Panic-Test', icon: '📉' },
@@ -39,14 +40,22 @@ export function LeaderboardScreen({ state, setState }: LeaderboardScreenProps) {
 
   return (
     <div className="space-y-5">
-      <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mint">Anonymous leaderboard</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Compare your sim scores</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/65">
-          Only a nickname, the challenge ID and the score are stored. No accounts, no email, no phone. Scores are
-          submitted by the browser, so treat this as a friendly demo board rather than a tamper-proof contest.
-        </p>
-      </header>
+      <PageHero
+        eyebrow="Anonymous Leaderboard"
+        title="Compare your sim scores"
+        description="Only a nickname, the challenge ID, and the score are stored. No accounts, no email, no phone. Treat this as a friendly demo board."
+        right={
+          <div className="rounded-2xl border border-white/15 bg-white/10 px-5 py-3.5 text-left backdrop-blur-md lg:text-right">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-200">Your Handle</p>
+            <p className="mt-1 font-display text-xl font-extrabold text-white">
+              {state.anonHandle || 'Not set'}
+            </p>
+            <p className="mt-0.5 text-xs font-medium text-white/65">
+              {data ? `${data.total} score${data.total === 1 ? '' : 's'} on board` : 'Top 20 shown'}
+            </p>
+          </div>
+        }
+      />
 
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Challenge">
         {CHALLENGES.map((c) => (

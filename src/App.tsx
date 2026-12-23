@@ -87,33 +87,54 @@ export function App() {
         aria-current={active ? 'page' : undefined}
         className={
           mobile
-            ? `flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition ${
-                active ? 'bg-ink text-white' : 'bg-white text-ink/75 shadow-card hover:text-ink'
+            ? `flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold ${
+                active
+                  ? 'bg-gradient-to-r from-ink to-[#153d2f] text-white shadow-md'
+                  : 'border border-ink/10 bg-white/90 text-ink/75 hover:bg-white hover:text-ink'
               }`
-            : `flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition ${
-                active ? 'bg-ink text-white shadow-card' : 'text-ink/75 hover:bg-white hover:text-ink'
+            : `relative flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium ${
+                active
+                  ? 'bg-gradient-to-r from-ink to-[#173f31] font-semibold text-white shadow-md'
+                  : 'text-ink/70 hover:bg-white/80 hover:text-ink'
               }`
         }
       >
-        <span aria-hidden="true" className="text-base">{m.icon}</span>
+        {!mobile && active && (
+          <span
+            aria-hidden="true"
+            className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-emerald-400"
+          />
+        )}
+        <span
+          aria-hidden="true"
+          className={`flex h-7 w-7 items-center justify-center rounded-lg text-sm ${
+            active ? 'bg-white/15' : 'bg-white shadow-sm'
+          }`}
+        >
+          {m.icon}
+        </span>
         <span>{t(language, m.labelKey)}</span>
       </button>
     );
   };
 
   return (
-    <div className="min-h-screen bg-sand text-ink">
+    <div className="min-h-screen text-ink">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-ink/10 bg-sand/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-ink/10 bg-white/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-          <button type="button" onClick={() => setMode('home')} className="flex min-w-0 flex-1 items-center gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-mint rounded-xl">
-            <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mint text-lg font-bold text-white">₹</span>
+          <button type="button" onClick={() => setMode('home')} className="flex min-w-0 flex-1 items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-mint rounded-xl">
+            <img
+              src="/logo-icon.png"
+              alt="Finance Sandbox logo"
+              className="h-10 w-10 shrink-0 rounded-xl bg-[#f7f6f2] object-contain p-0.5 ring-1 ring-ink/10 shadow-sm"
+            />
             <span className="min-w-0">
-              <span className="block truncate text-sm font-bold leading-tight text-ink sm:text-base">{t(language, 'appName')}</span>
-              <span className="hidden truncate text-xs text-ink/55 sm:block">{t(language, 'tagline')}</span>
+              <span className="block truncate font-display text-sm font-extrabold leading-tight tracking-tight text-ink sm:text-base">{t(language, 'appName')}</span>
+              <span className="hidden truncate text-xs font-medium text-ink/50 sm:block">{t(language, 'tagline')}</span>
             </span>
           </button>
 
@@ -247,7 +268,10 @@ export function App() {
 
       <footer className="border-t border-ink/10 bg-white/50">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs leading-relaxed text-ink/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>Finance Sandbox · Educational prototype. Not investment, tax or legal advice.</p>
+          <p className="flex items-center gap-2">
+            <img src="/logo-icon.png" alt="" className="h-5 w-5 rounded bg-[#f7f6f2] object-contain ring-1 ring-ink/10" />
+            <span>Finance Sandbox · Educational prototype. Not investment, tax or legal advice.</span>
+          </p>
           <p>Math runs locally in TypeScript. AI explains and cites; it never calculates your money.</p>
         </div>
       </footer>

@@ -6,12 +6,114 @@
   color-scheme: light;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-width: 320px;
-  font-family: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, sans-serif;
-  background: #f6f4ee;
-  color: #10231b;
+  font-family: "Inter", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, sans-serif;
+  background-color: #f3f1eb;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -5%, rgba(15, 122, 92, 0.13), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 92% 2%, rgba(220, 93, 42, 0.09), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(15, 122, 92, 0.07), transparent 65%);
+  background-attachment: fixed;
+  color: #0d221b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-#root { min-height: 100vh; }
+h1, h2, h3, .font-display {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(15, 122, 92, 0.2);
+  color: #0d221b;
+}
+
+/* Polished fintech-style range sliders with dynamic filled track */
+input[type='range'].fs-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].fs-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #0f7a5c;
+  box-shadow: 0 2px 8px rgba(13, 34, 27, 0.22);
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+input[type='range'].fs-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px rgba(15, 122, 92, 0.14), 0 3px 10px rgba(13, 34, 27, 0.24);
+}
+
+input[type='range'].fs-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #0f7a5c;
+  box-shadow: 0 2px 8px rgba(13, 34, 27, 0.22);
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+input[type='range'].fs-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px rgba(15, 122, 92, 0.24);
+}
+
+/* Tactile buttons */
+button {
+  transition:
+    transform 140ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Crisp hairline border on elevated cards */
+.shadow-card {
+  border: 1px solid rgba(13, 34, 27, 0.065);
+}
+
+/* Subtle decorative grid for dark hero banners */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Hide scrollbars cleanly where needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
